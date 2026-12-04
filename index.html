@@ -1,27 +1,1116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JM Barbearia Centro</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070707">
+<title>JM Barbearia Centro — Apresentação do sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070707;--red:#c0212c;--text:#f4f4f5;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#351016,#070707 55%);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}.wrap{max-width:980px;margin:auto;padding:40px 20px}.display{font-family:Impact,'Arial Narrow',sans-serif;letter-spacing:2px}.hero h1{font-size:clamp(58px,11vw,120px);line-height:.82;margin:24px 0}.hero h1 span{display:block;color:#d92e3a}.lead{color:var(--muted);max-width:650px;line-height:1.6;font-size:18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px}.card h2{font-family:Impact,sans-serif;font-size:28px;margin:10px 0}.card p{color:var(--muted);line-height:1.5}.tag{display:inline-block;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);font-size:12px;margin:12px 4px 0 0}.footer{margin-top:32px;padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:16px;color:var(--muted)}@media(max-width:700px){.grid{grid-template-columns:1fr}.hero h1{font-size:64px}}
+:root{
+  --bg:#070707; --bg2:#0d0d0f; --surface:rgba(255,255,255,.04); --surface2:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.09); --red:#C0212C; --red-hi:#D92E3A; --red-deep:#7A1019; --glow:rgba(192,33,44,.42);
+  --card1:rgba(255,255,255,.06); --card2:rgba(255,255,255,.02); --pres:rgba(7,7,7,.85);
+  --text:#F4F4F5; --muted:#9A9AA2; --ok:#3FCF8E; --warn:#E0A526; --bad:#ff7a7a; --blue:#6aa8ff;
+  --display:'Bebas Neue',Impact,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+[data-theme="light"]{--bg:#F5F4F2; --bg2:#FFFFFF; --surface:rgba(0,0,0,.035); --surface2:rgba(0,0,0,.07); --line:rgba(0,0,0,.10); --text:#111113; --muted:#66666E; --card1:rgba(255,255,255,.9); --card2:rgba(255,255,255,.6); --pres:rgba(245,244,242,.9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#030303;color:var(--text);font-family:var(--body);-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:radial-gradient(1000px 520px at 50% -10%,rgba(192,33,44,.16),transparent 60%),#030303}
+[data-theme="light"] body{background:#EAE8E4}
+button,input,select,textarea{font-family:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.35;cursor:not-allowed}
+h1,h2,h3{font-weight:400}
+.display{font-family:var(--display);letter-spacing:1.5px;font-weight:400}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red-hi);font-weight:700}
+em{font-style:normal;color:var(--red-hi)}
+
+/* ===== barra de apresentação ===== */
+.pres{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px 20px;background:var(--pres);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pres .logo{display:flex;align-items:baseline;gap:8px;margin-right:10px;white-space:nowrap}
+.pres .logo b{font-family:var(--display);font-size:26px;letter-spacing:2px;font-weight:400}
+.pres .logo small{font-size:9px;letter-spacing:4px;color:var(--red-hi);font-weight:700}
+.pres nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.pres nav::-webkit-scrollbar{display:none}
+.navbtn{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:600;font-size:13px}
+.navbtn.on{background:linear-gradient(135deg,var(--red-hi),var(--red-deep));color:#fff;border-color:transparent;box-shadow:0 8px 20px -8px var(--glow)}
+.view{display:none;animation:fade .45s ease both}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ===== capa ===== */
+.cover{max-width:1180px;margin:0 auto;padding:56px 24px 40px}
+.cover h1{font-family:var(--display);font-size:clamp(56px,10vw,120px);letter-spacing:3px;line-height:.9}
+.cover h1 em{display:block}
+.cover p.lead{font-size:18px;color:var(--muted);max-width:640px;margin-top:18px;line-height:1.6}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.gcard{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(14px);transition:transform .3s,border-color .3s;position:relative;overflow:hidden}
+.gcard:hover{transform:translateY(-3px);border-color:rgba(192,33,44,.5)}
+.gcard h3{font-family:var(--display);font-size:30px;letter-spacing:1.5px;margin:8px 0 6px}
+.gcard p{color:var(--muted);font-size:14px;line-height:1.5}
+.gcard .tags{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tag{font-size:11px;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);font-weight:600}
+.gcard .go{margin-top:14px;display:inline-block;color:var(--red-hi);font-weight:700;font-size:14px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+.feat div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--surface)}
+.feat b{display:block;font-size:14px;margin-bottom:4px}
+.feat span{font-size:13px;color:var(--muted);line-height:1.45}
+.creds{margin-top:32px;border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--surface)}
+.creds table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.creds td{padding:8px 6px;border-bottom:1px dashed var(--line)}
+
+/* ===== app cliente (mobile + phone frame no PC) ===== */
+.stage-c{display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:36px 16px;flex-wrap:wrap}
+.phone{width:380px;height:780px;border-radius:46px;padding:12px;background:linear-gradient(160deg,#2a2a2e,#0b0b0c 40%,#1a1a1d);box-shadow:0 40px 80px -20px rgba(0,0,0,.85),0 0 60px -20px var(--glow);position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative}
+.screen .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0}
+.app-c{flex:1;overflow-y:auto;padding:4px 20px 26px;scrollbar-width:none}
+.app-c::-webkit-scrollbar{display:none}
+.side-note{max-width:320px;color:var(--muted);font-size:14px;line-height:1.6}
+.side-note h3{font-family:var(--display);font-size:30px;letter-spacing:1.5px;color:var(--text);margin-bottom:8px}
+.side-note ul{margin:12px 0 0 18px}
+.side-note li{margin-bottom:6px}
+.topbar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin:6px 0 18px}
+.brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand b{font-family:var(--display);font-size:30px;letter-spacing:2px;font-weight:400}
+.brand small{font-size:8px;letter-spacing:4px;color:var(--red-hi);font-weight:700;margin-top:2px}
+.ibtn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:16px;color:var(--text)}
+.ibtn.sm{width:36px;height:36px;border-radius:12px;font-size:18px}
+.avatar{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;font-family:var(--display);font-size:20px;color:#fff;background:linear-gradient(135deg,var(--red-hi),var(--red-deep));box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--red);justify-self:end}
+h1.t{font-family:var(--display);font-size:44px;letter-spacing:1.5px;line-height:.95;font-weight:400;margin:6px 0 16px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 12px}
+.sec h2{font-family:var(--display);font-size:24px;letter-spacing:1.5px;font-weight:400}
+.sec small{color:var(--red-hi);font-size:12px;font-weight:600}
+.card{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;backdrop-filter:blur(14px)}
+.card.next{border-color:rgba(192,33,44,.35);position:relative;overflow:hidden}
+.card.next::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--red);box-shadow:0 0 14px var(--red)}
+.card.next h3{font-size:18px;font-weight:700;margin-top:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.link{background:none;border:0;color:var(--red-hi);font-weight:700;min-height:40px;padding:0 4px}
+.plan-chip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(192,33,44,.08);border:1px solid rgba(192,33,44,.3);margin-top:12px;font-size:13px}
+.plan-chip b{color:var(--red-hi)}
+.grid-serv{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.serv{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:150px;padding:16px 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-align:left;transition:transform .25s,border-color .25s}
+.serv:active{transform:scale(.98)}
+.serv:hover{border-color:rgba(192,33,44,.5)}
+.serv b{font-size:14px;display:block}
+.serv span{font-size:12px;color:var(--muted);display:block}
+.serv .pr{margin-top:auto;font-weight:700;font-size:14px}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(192,33,44,.12);border:1px solid rgba(192,33,44,.35);color:var(--red-hi);font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{min-height:58px;padding:8px 0;border-radius:14px;text-align:center;background:var(--surface);border:1px solid var(--line);color:var(--text);transition:.25s}
+.day small{display:block;font-size:9px;letter-spacing:.5px;color:var(--muted);text-transform:uppercase}
+.day b{font-size:16px}
+.day.on{background:linear-gradient(160deg,var(--red-hi),var(--red-deep));border-color:transparent;box-shadow:0 10px 22px -8px var(--glow);transform:translateY(-2px)}
+.day.on small{color:#ffd9dc}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:14px}
+.slot.on{background:linear-gradient(160deg,var(--red-hi),var(--red-deep));border-color:transparent;color:#fff;box-shadow:0 10px 22px -8px var(--glow)}
+.summary{display:flex;justify-content:space-between;align-items:center;margin:14px 0;gap:10px}
+.pbig{font-family:var(--display);font-size:32px;color:var(--red-hi);line-height:1;letter-spacing:1px}
+.btn{position:relative;overflow:hidden;display:block;width:100%;min-height:52px;border:0;border-radius:16px;color:#fff;font-weight:700;letter-spacing:.4px;background:linear-gradient(135deg,var(--red-hi),var(--red-deep));box-shadow:0 12px 28px -8px var(--glow),inset 0 1px 0 rgba(255,255,255,.22);padding:14px 18px}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn::after{content:"";position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%{left:-75%}60%,100%{left:130%}}
+.btn:disabled{background:var(--surface2);color:var(--muted);box-shadow:none}
+.btn:disabled::after{display:none}
+.btn.ghost{background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--text)}
+.btn.ghost::after{display:none}
+.btn.sm{display:inline-block;width:auto;min-height:36px;padding:7px 12px;font-size:12px;border-radius:11px}
+.btn.sm::after{display:none}
+.btn.sm.ghost{border-color:var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);margin-left:auto;flex:0 0 auto}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;font-weight:600;font-size:13px}
+.seg button.on{background:linear-gradient(135deg,var(--red-hi),var(--red-deep));color:#fff;box-shadow:0 6px 16px -6px var(--glow)}
+.btn.danger{background:linear-gradient(135deg,#8c1d24,#4d0d12)}
+.done{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:20px}
+.check{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:var(--ok);background:rgba(63,207,142,.1);border:1px solid rgba(63,207,142,.35);box-shadow:0 0 40px -10px rgba(63,207,142,.5);margin-bottom:18px}
+.done h2{font-family:var(--display);font-size:38px;letter-spacing:1.5px;font-weight:400;line-height:1}
+.done h2 span{color:var(--red-hi)}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px;border-bottom:1px dashed var(--line);text-align:left}
+.trow:last-child{border-bottom:0}
+.trow span:first-child{color:var(--muted)}
+.trow .d{color:var(--red-hi);font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface2);color:var(--muted);white-space:nowrap}
+.badge.confirmado,.badge.ok{color:#7ddcb2;background:rgba(63,207,142,.12)}
+.badge.agendado{color:#cfd3dc}
+.badge.em_atendimento,.badge.warn{color:var(--warn);background:rgba(224,165,38,.14)}
+.badge.concluido{color:#9fd3ff;background:rgba(106,168,255,.12)}
+.badge.cancelado,.badge.faltou,.badge.bad,.badge.inativo{color:var(--bad);background:rgba(192,33,44,.14)}
+.badge.blue{color:var(--blue);background:rgba(106,168,255,.12)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.item .meta{display:flex;flex-direction:column;gap:3px;min-width:0}
+.item .meta b{font-size:15px;font-weight:600}
+.item .acts{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.empty{color:var(--muted);text-align:center;padding:18px 0;font-size:14px}
+.notice{padding:12px 14px;border-radius:16px;font-size:13px;margin-bottom:12px;color:var(--ok);background:rgba(63,207,142,.1);border:1px solid rgba(63,207,142,.3)}
+.notice.warn{color:var(--warn);background:rgba(224,165,38,.1);border-color:rgba(224,165,38,.3)}
+.notice.bad{color:var(--bad);background:rgba(192,33,44,.1);border-color:rgba(192,33,44,.35)}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+input,select,textarea{width:100%;min-height:44px;padding:10px 13px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+select option{background:var(--bg2);color:var(--text)}
+.form{display:grid;gap:12px}
+.form .full{grid-column:1/-1}
+.inline{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%}
+.inline select,.inline input{flex:1 1 110px;min-height:36px;font-size:13px;padding:7px 10px;width:auto}
+
+/* ===== controle do barbeiro (celular e PC) ===== */
+.barber{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+.bhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.bhead h1{font-family:var(--display);font-size:clamp(40px,7vw,64px);letter-spacing:1.5px;line-height:.95;font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.kpi span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.kpi b{font-family:var(--display);font-size:32px;letter-spacing:1px;font-weight:400;display:block;margin-top:4px}
+.kpi.hi{border-color:rgba(192,33,44,.4)}
+.kpi.hi b{color:var(--red-hi)}
+.dayrow{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:16px}
+.bgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:860px){.bgrid{grid-template-columns:1fr 1fr}}
+.bitem{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+.bitem.now{border-color:rgba(192,33,44,.45);box-shadow:0 0 26px -10px var(--glow)}
+.bitem .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bitem .hora{font-family:var(--display);font-size:28px;letter-spacing:1px;line-height:1}
+.bitem .sub{font-size:13px;color:var(--muted)}
+.bitem .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== painel admin (somente PC) ===== */
+.admin{display:grid;grid-template-columns:250px 1fr;min-height:calc(100dvh - 58px)}
+.side{border-right:1px solid var(--line);background:var(--bg2);padding:22px 14px;display:flex;flex-direction:column;gap:4px}
+.side .brand{margin:0 0 18px 10px;align-items:flex-start}
+.side .brand b{font-size:34px}
+.snav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border-radius:12px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px}
+.snav:hover{background:var(--surface);color:var(--text)}
+.snav.on{background:linear-gradient(90deg,rgba(192,33,44,.25),rgba(192,33,44,.05));color:var(--text);box-shadow:inset 3px 0 0 var(--red)}
+.snav i{font-style:normal;width:22px;text-align:center}
+.side .who{margin-top:auto;padding:12px;border-radius:14px;background:var(--surface);font-size:13px}
+.main{padding:28px 34px 60px;min-width:0}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.mhead h1{font-family:var(--display);font-size:52px;letter-spacing:1.5px;font-weight:400;line-height:.95}
+.admin-msg{display:none;min-height:70dvh;align-items:center;justify-content:center;text-align:center;padding:30px}
+.admin-msg div{max-width:360px}
+.admin-msg b{font-family:var(--display);font-size:36px;letter-spacing:1px;font-weight:400;display:block;margin-bottom:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}
+.panel{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:14px}
+.panel h2{font-family:var(--display);font-size:26px;letter-spacing:1.5px;font-weight:400;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.panel h2 small{font-family:var(--body);font-size:12px;color:var(--muted);letter-spacing:0}
+.stat{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.stat b{font-family:var(--display);font-size:34px;letter-spacing:1px;font-weight:400;display:block;margin-top:2px}
+.stat small{font-size:12px;color:var(--muted)}
+.stat.hi{border-color:rgba(192,33,44,.4)}
+.stat.hi b{color:var(--red-hi)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:hover td{background:var(--surface)}
+.tbl .acts{display:flex;gap:6px;flex-wrap:wrap}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.search input{max-width:300px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600}
+.fchip.on{background:linear-gradient(135deg,var(--red-hi),var(--red-deep));color:#fff;border-color:transparent}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plancard{padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.plancard.gold{border-color:rgba(224,165,38,.45);background:linear-gradient(180deg,rgba(224,165,38,.08),transparent)}
+.plancard h3{font-family:var(--display);font-size:32px;letter-spacing:1.5px}
+.plancard .p{font-family:var(--display);font-size:40px;color:var(--red-hi);line-height:1}
+.plancard .p small{font-size:14px;color:var(--muted);font-family:var(--body)}
+.plancard p{font-size:13px;color:var(--muted);line-height:1.5;min-height:38px}
+.plancard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:200px;padding-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
+.bar .fill{width:100%;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--red-hi),var(--red-deep));box-shadow:0 0 18px -6px var(--glow);min-height:4px;transition:height .6s}
+.bar span{font-size:11px;color:var(--muted)}
+.bar em{font-style:normal;font-size:11px;color:var(--text)}
+.hbar{display:grid;grid-template-columns:110px 1fr 90px;gap:10px;align-items:center;font-size:13px;margin:8px 0}
+.hbar .track{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.hbar .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red-hi),var(--red-deep))}
+.hbar b{text-align:right}
+.mov{display:grid;grid-template-columns:1fr auto;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.mov small{color:var(--muted);display:block;font-size:12px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);padding:12px 18px;border-radius:14px;background:var(--bg2);color:var(--text);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:99;font-size:14px;max-width:90vw;transition:opacity .4s}
+.toast.erro{border-color:rgba(192,33,44,.6)}
+.toast.out{opacity:0}
+
+[data-theme="light"] .badge.confirmado,[data-theme="light"] .badge.ok{color:#1d7a50;background:rgba(63,207,142,.18)}
+[data-theme="light"] .badge.em_atendimento,[data-theme="light"] .badge.warn{color:#8a5d00;background:rgba(224,165,38,.22)}
+[data-theme="light"] .badge.concluido,[data-theme="light"] .badge.blue{color:#1f5fb8;background:rgba(106,168,255,.2)}
+[data-theme="light"] .badge.cancelado,[data-theme="light"] .badge.faltou,[data-theme="light"] .badge.bad,[data-theme="light"] .badge.inativo{color:#a3141f;background:rgba(192,33,44,.14)}
+[data-theme="light"] .badge.agendado{color:#4a4a52}
+/* ===== responsivo ===== */
+@media (max-width:900px){
+  .admin{display:none}
+  .admin-msg{display:flex}
+  .admin-wrap-note{display:block}
+  .phone{width:100%;max-width:520px;height:auto;min-height:calc(100dvh - 120px);border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0;min-height:calc(100dvh - 120px);overflow:visible}
+  .stage-c{padding:0}
+  .side-note{display:none}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid4,.grid3,.grid2,.plans{grid-template-columns:1fr}
+}
+@media (min-width:901px){ .admin-msg{display:none!important} .admin-wrap-note{display:none} }
+@media (max-width:720px){ .cards3,.feat{grid-template-columns:1fr} }
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<section class="hero">
-<p style="color:#d92e3a;font-weight:bold;text-transform:uppercase;letter-spacing:3px">Apresentação do sistema</p>
-<h1 class="display">JM Barbearia <span>Centro</span></h1>
-<p class="lead">Agendamento online, controle da agenda do barbeiro, caixa, planos de assinatura e painel gerencial em uma só plataforma.</p>
+
+<header class="pres">
+  <div class="logo"><b>JM</b><small>BARBEARIA</small></div>
+  <nav>
+    <button class="navbtn on" data-go="overview">Visão geral</button>
+    <button class="navbtn" data-go="cliente">App do cliente</button>
+    <button class="navbtn" data-go="barbeiro">Controle do barbeiro</button>
+    <button class="navbtn" data-go="admin">Painel admin</button>
+  </nav>
+  <div class="seg" role="group" aria-label="Tema da apresentação">
+    <button data-theme-set="dark" class="on">Escuro</button>
+    <button data-theme-set="light">Claro</button>
+  </div>
+</header>
+
+<!-- ============ VISÃO GERAL ============ -->
+<section class="view on" id="v-overview">
+  <div class="cover">
+    <p class="eyebrow">Apresentação do sistema</p>
+    <h1>JM Barbearia <em>Centro</em></h1>
+    <p class="lead">Agendamento online, controle da agenda do barbeiro, caixa, planos de assinatura e painel gerencial. Tudo em uma só plataforma, com acesso pelo celular e pelo computador.</p>
+
+    <div class="cards3">
+      <div class="gcard">
+        <p class="eyebrow">Cliente</p>
+        <h3>App do cliente</h3>
+        <p>Escolhe serviço, dia e horário, acompanha o próximo atendimento, cancela dentro do prazo e vê o plano ativo.</p>
+        <div class="tags"><span class="tag">Celular</span><span class="tag">Computador</span></div>
+        <button class="go navbtn" data-go="cliente" style="border:0;background:none;padding:0">Abrir demonstração →</button>
+      </div>
+      <div class="gcard">
+        <p class="eyebrow">Barbeiro</p>
+        <h3>Controle da agenda</h3>
+        <p>Vê somente a própria agenda do dia, confirma, inicia e marca faltas. Não tem acesso a valores de caixa ou comissão.</p>
+        <div class="tags"><span class="tag">Celular</span><span class="tag">Computador</span></div>
+        <button class="go" data-go="barbeiro" style="border:0;background:none;padding:0">Abrir demonstração →</button>
+      </div>
+      <div class="gcard">
+        <p class="eyebrow">Administração</p>
+        <h3>Painel gerencial</h3>
+        <p>Dashboard, caixa, serviços, clientes e vencimentos, planos, usuários e auditoria. Uso exclusivo em computador.</p>
+        <div class="tags"><span class="tag">Somente PC</span><span class="tag">Permissão admin</span></div>
+        <button class="go" data-go="admin" style="border:0;background:none;padding:0">Abrir demonstração →</button>
+      </div>
+    </div>
+
+    <div class="feat">
+      <div><b>Agendamento inteligente</b><span>Seg a sáb, 08:00–20:00, blocos de 30 min, sem conflito e até 30 dias à frente.</span></div>
+      <div><b>Planos de assinatura</b><span>Cadastro de planos, assinatura por cliente, renovação e alerta de clientes a vencer.</span></div>
+      <div><b>Caixa completo</b><span>Abertura, sangria, suprimento, despesas com motivo, pagamentos e fechamento com conferência.</span></div>
+      <div><b>Comissão e auditoria</b><span>Comissão calculada ao concluir e registro de todas as operações financeiras.</span></div>
+    </div>
+
+    <div class="creds">
+      <b class="display" style="font-size:26px;letter-spacing:1.5px">Acessos de demonstração</b>
+      <table>
+        <tr><td><b>Admin</b></td><td>admin / admin123</td><td class="muted">Vê tudo, somente em PC</td></tr>
+        <tr><td><b>Caixa</b></td><td>caixa / caixa123</td><td class="muted">Agenda, clientes e caixa</td></tr>
+        <tr><td><b>Barbeiro</b></td><td>barbeiro / barbeiro123</td><td class="muted">Somente a própria agenda</td></tr>
+        <tr><td><b>Cliente</b></td><td>cliente / cliente123</td><td class="muted">Agenda e cancela os próprios horários</td></tr>
+      </table>
+      <p class="small muted" style="margin-top:12px">Esta apresentação roda no navegador com dados de demonstração. Os acessos acima são apenas ilustrativos; o sistema real usa login com senha protegida.</p>
+    </div>
+  </div>
 </section>
-<section class="grid">
-<article class="card"><p style="color:#d92e3a;font-weight:bold;text-transform:uppercase">Cliente</p><h2>App do cliente</h2><p>Escolhe serviço, dia e horário, acompanha o próximo atendimento e cancela dentro do prazo.</p><div class="tag">Celular</div><div class="tag">Computador</div></article>
-<article class="card"><p style="color:#d92e3a;font-weight:bold;text-transform:uppercase">Barbeiro</p><h2>Controle da agenda</h2><p>Confirma, inicia e finaliza atendimentos com acesso somente à própria agenda.</p><div class="tag">Celular</div><div class="tag">Computador</div></article>
-<article class="card"><p style="color:#d92e3a;font-weight:bold;text-transform:uppercase">Administração</p><h2>Painel gerencial</h2><p>Dashboard, caixa, serviços, clientes, planos, usuários e auditoria.</p><div class="tag">Somente PC</div><div class="tag">Permissão admin</div></article>
+
+<!-- ============ APP DO CLIENTE ============ -->
+<section class="view" id="v-cliente">
+  <div class="stage-c">
+    <div class="side-note">
+      <p class="eyebrow">Cliente · celular e computador</p>
+      <h3>Agendar em poucos toques</h3>
+      <p>Esta é a tela que o cliente vê. Toque num serviço, escolha o dia e o horário, confirme e acompanhe no início.</p>
+      <ul>
+        <li>Mostra o próximo atendimento (um por vez)</li>
+        <li>Cancela até 2 horas antes</li>
+        <li>Mostra o plano e o vencimento</li>
+        <li>Serviços cobertos pelo plano aparecem sem custo</li>
+      </ul>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="status"><span>9:41</span><span>● ● ●</span></div>
+      <div class="app-c" id="cli"></div>
+    </div></div>
+  </div>
 </section>
-<div class="footer">Sistema preparado para agendamento inteligente, assinatura de planos, caixa completo e controle de comissão.</div>
-</main>
+
+<!-- ============ CONTROLE DO BARBEIRO ============ -->
+<section class="view" id="v-barbeiro">
+  <div class="barber" id="barb"></div>
+</section>
+
+<!-- ============ PAINEL ADMIN (PC) ============ -->
+<section class="view" id="v-admin">
+  <div class="admin-msg"><div>
+    <b>Use o computador</b>
+    <p class="muted">O painel administrativo foi feito para computador. Abra esta apresentação em uma tela maior para ver o dashboard, o caixa e o cadastro completo.</p>
+  </div></div>
+  <div class="admin">
+    <aside class="side">
+      <div class="brand"><b>JM</b><small>BARBEARIA</small></div>
+      <button class="snav on" data-page="dash"><i>▦</i>Dashboard</button>
+      <button class="snav" data-page="caixa"><i>$</i>Caixa</button>
+      <button class="snav" data-page="servicos"><i>✂</i>Serviços</button>
+      <button class="snav" data-page="clientes"><i>☺</i>Clientes</button>
+      <button class="snav" data-page="planos"><i>★</i>Planos</button>
+      <button class="snav" data-page="usuarios"><i>⚙</i>Usuários</button>
+      <button class="snav" data-page="agenda"><i>▤</i>Agenda do dia</button>
+      <div class="who"><b>Administrador</b><br><span class="muted">Perfil: Admin</span></div>
+    </aside>
+    <main class="main" id="adm"></main>
+  </div>
+</section>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   DADOS DE DEMONSTRAÇÃO (em memória, só para apresentação)
+   ===================================================================== */
+const HOJE = new Date(); HOJE.setHours(0,0,0,0);
+const pad = n => String(n).padStart(2,'0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addD = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const HOJE_S = iso(HOJE);
+const brl = c => (Number(c||0)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const dataBR = s => `${s.slice(8)}/${s.slice(5,7)}`;
+const diaSem = s => ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][new Date(s+'T12:00:00').getDay()];
+const diasAte = d => Math.round((d - HOJE)/864e5);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const agora = () => new Date();
+const idNum = (() => { let n = 100; return () => ++n; })();
+
+const DB = {
+  servicos: [
+    {id:1,nome:'Barba',dur:25,preco:3000,ativo:true},
+    {id:2,nome:'Corte + barba',dur:60,preco:7000,ativo:true},
+    {id:3,nome:'Corte masculino',dur:40,preco:4500,ativo:true},
+    {id:4,nome:'Hidratação',dur:30,preco:3500,ativo:true},
+    {id:5,nome:'Pigmentação',dur:45,preco:8000,ativo:true},
+    {id:6,nome:'Sobrancelha',dur:15,preco:2000,ativo:true},
+    {id:7,nome:'Platinado',dur:60,preco:9000,ativo:false},
+  ],
+  barbeiro: {id:1,nome:'Bruno Lima',comissao:40,esp:'Degradê e barba'},
+  planos: [
+    {id:1,nome:'Básico',preco:8900,dias:30,cortes:2,desc:'2 serviços por mês (corte ou barba).',ativo:true,gold:false,cobre:'corte'},
+    {id:2,nome:'Gold',preco:14900,dias:30,cortes:99,desc:'Cortes ilimitados e 1 barba por mês.',ativo:true,gold:true,cobre:'corte'},
+    {id:3,nome:'Barba VIP',preco:7900,dias:30,cortes:4,desc:'4 barbas por mês.',ativo:true,gold:false,cobre:'barba'},
+  ],
+  clientes: [
+    {id:1,nome:'Lucas Almeida',tel:'(48) 99111-2222',email:'lucas@email.com',plano:2,vence:addD(HOJE,5),ativo:true,login:'cliente'},
+    {id:2,nome:'Rafael Souza',tel:'(48) 99333-4444',email:'rafa@email.com',plano:1,vence:addD(HOJE,22),ativo:true,login:''},
+    {id:3,nome:'Diego Alves',tel:'(48) 99555-6666',email:'',plano:null,vence:null,ativo:true,login:''},
+    {id:4,nome:'Marcos Pereira',tel:'(48) 99777-8888',email:'marcos@email.com',plano:3,vence:addD(HOJE,-2),ativo:true,login:''},
+    {id:5,nome:'Eduardo Lima',tel:'(48) 99999-0000',email:'',plano:null,vence:null,ativo:false,login:''},
+    {id:6,nome:'Thiago Melo',tel:'(48) 99222-3333',email:'thiago@email.com',plano:1,vence:addD(HOJE,4),ativo:true,login:''},
+    {id:7,nome:'Caio Ribeiro',tel:'(48) 99444-5555',email:'',plano:2,vence:addD(HOJE,-9),ativo:true,login:''},
+  ],
+  usuarios: [
+    {id:1,nome:'Administrador',login:'admin',perfil:'Admin',ativo:true},
+    {id:2,nome:'Caixa',login:'caixa',perfil:'Caixa',ativo:true},
+    {id:3,nome:'Bruno Lima',login:'barbeiro',perfil:'Barbeiro',ativo:true},
+    {id:4,nome:'Lucas Almeida',login:'cliente',perfil:'Cliente',ativo:true},
+  ],
+  ags: [],
+  caixa: {aberto:true, fundo:20000, movs:[]},
+};
+
+// agenda de demonstração: passado (concluído), hoje e próximos dias
+(function seed(){
+  const nowH = agora().getHours();
+  for (let d = -6; d <= 7; d++) {
+    const day = addD(HOJE, d);
+    if (day.getDay() === 0) continue;
+    const dS = iso(day);
+    for (let h = 8; h < 19; h++) {
+      if ((h + d * 3 + 7) % 3 !== 0) continue;
+      const cli = DB.clientes.filter(c => c.ativo)[(h + d + 20) % 6];
+      const svc = DB.servicos.filter(s => s.ativo)[(h * 2 + d + 9) % 6];
+      const hora = `${pad(h)}:00`;
+      let status;
+      if (d < 0) status = (h + d) % 7 === 0 ? 'faltou' : ((h + d) % 9 === 0 ? 'cancelado' : 'concluido');
+      else if (d === 0) status = h < nowH ? 'concluido' : (h % 2 ? 'confirmado' : 'agendado');
+      else status = h % 2 ? 'confirmado' : 'agendado';
+      const ag = {id:idNum(), data:dS, hora, sv:svc.id, cli:cli.id, status, pag:null, gor:0, valor:svc.preco};
+      if (status === 'concluido') { ag.pag = ['pix','dinheiro','debito','credito'][(h + d + 8) % 4]; ag.gor = (h + d) % 3 === 0 ? 500 : 0; }
+      DB.ags.push(ag);
+    }
+  }
+  // agendamento do Lucas (cliente logado) para amanhã
+  DB.ags = DB.ags.filter(a => !(a.cli === 1 && a.data === iso(addD(HOJE,1))));
+  DB.ags.push({id:idNum(), data:iso(addD(HOJE,1)), hora:'10:00', sv:2, cli:1, status:'confirmado', pag:null, gor:0, valor:7000});
+  // histórico do caixa de hoje
+  DB.caixa.movs = [
+    {tipo:'venda', valor:3000, gor:0, pag:'pix', motivo:'Barba · Diego Alves', hora:'09:10'},
+    {tipo:'venda', valor:7000, gor:500, pag:'dinheiro', motivo:'Corte + barba · Rafael Souza', hora:'10:40'},
+    {tipo:'venda', valor:4500, gor:0, pag:'credito', motivo:'Corte masculino · Thiago Melo', hora:'11:30'},
+    {tipo:'despesa', valor:4200, gor:0, pag:null, motivo:'Compra de produtos', hora:'12:00'},
+  ];
+})();
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+function toast(msg, erro){
+  const t = document.getElementById('toast');
+  const el = document.createElement('div');
+  el.className = 'toast' + (erro ? ' erro' : '');
+  el.textContent = msg;
+  t.appendChild(el);
+  setTimeout(() => el.classList.add('out'), 2600);
+  setTimeout(() => el.remove(), 3100);
+}
+const cliById = id => DB.clientes.find(c => c.id === id);
+const svcById = id => DB.servicos.find(s => s.id === id);
+const planoById = id => DB.planos.find(p => p.id === id);
+const STAT = {agendado:'Agendado',confirmado:'Confirmado',em_atendimento:'Em atendimento',concluido:'Concluído',cancelado:'Cancelado',faltou:'Faltou'};
+const PAG = {dinheiro:'Dinheiro',pix:'PIX',debito:'Débito',credito:'Crédito'};
+const ICONE = n => /corte/i.test(n) && !/barba/i.test(n) ? '✂' : /barba/i.test(n) ? '⌁' : /hidrat/i.test(n) ? '◇' : /pigment/i.test(n) ? '◆' : '✦';
+const ATIVOS = ['agendado','confirmado','em_atendimento'];
+const horaDe = (dt) => dt.toTimeString().slice(0,5);
+function agendaDoDia(dia){ return DB.ags.filter(a => a.data === dia).sort((a,b)=>a.hora.localeCompare(b.hora)); }
+function statusPassou(a){
+  const dt = new Date(a.data+'T'+a.hora+':00');
+  return dt < agora();
+}
+function podeCancelar(a){
+  if (!['agendado','confirmado'].includes(a.status)) return false;
+  const dt = new Date(a.data+'T'+a.hora+':00');
+  return dt - agora() >= 2*3600e3;
+}
+function slotsLivres(dia, dur){
+  const todos = [];
+  for (let h=8; h<20; h++) for (const m of [0,30]) todos.push(`${pad(h)}:${pad(m)}`);
+  const ocup = DB.ags.filter(a => a.data === dia && a.status !== 'cancelado').map(a => a.hora);
+  const isHoje = dia === HOJE_S;
+  return todos.filter(t => {
+    if (ocup.includes(t)) return false;
+    if (isHoje){ const [hh,mm]=t.split(':').map(Number); const dt=new Date(); dt.setHours(hh,mm,0,0); if (dt - agora() < 3600e3) return false; }
+    const [hh,mm] = t.split(':').map(Number);
+    return hh*60+mm + dur <= 20*60;
+  });
+}
+function diasDisponiveis(n=30){
+  const out = [];
+  for (let i=0;i<=n;i++){ const d = addD(HOJE,i); if (d.getDay()!==0) out.push(iso(d)); }
+  return out;
+}
+
+/* =====================================================================
+   APP DO CLIENTE
+   ===================================================================== */
+const CL = {cliente: DB.clientes[0], tela:'home', bk:null, conf:null, semana:0};
+function coberto(plano, svc){
+  if (!plano) return false;
+  if (plano.cobre === 'corte' && /corte/i.test(svc.nome)) return true;
+  if (plano.cobre === 'barba' && /barba/i.test(svc.nome) && !/corte/i.test(svc.nome)) return true;
+  return false;
+}
+function renderCliente(){
+  const c = CL.cliente, root = document.getElementById('cli');
+  const plano = planoById(c.plano);
+  let html = '';
+  if (CL.tela === 'home'){
+    const prox = DB.ags.filter(a => a.cli === c.id && ATIVOS.includes(a.status)).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora))[0];
+    const svcs = DB.servicos.filter(s => s.ativo);
+    html = `
+      <div class="topbar">
+        <button class="ibtn" data-act="tema" aria-label="Tema">${document.documentElement.dataset.theme==='light'?'☾':'☀'}</button>
+        <div class="brand"><b>JM</b><small>BARBEARIA</small></div>
+        <button class="avatar" data-act="sairC" title="Sair">${esc(c.nome[0])}</button>
+      </div>
+      <p class="eyebrow">Bem-vindo(a)</p>
+      <h1 class="t">E aí, <em>${esc(c.nome.split(' ')[0])}</em>.</h1>
+      ${prox ? `<section class="card next">
+        <p class="eyebrow muted">Próximo atendimento</p>
+        <h3>${dataBR(prox.data)} · ${prox.hora}</h3>
+        <p class="muted small">${esc(svcById(prox.sv).nome)} · ${esc(DB.barbeiro.nome)}</p>
+        <div class="row"><span class="badge ${prox.status}">${STAT[prox.status]}</span>
+          ${podeCancelar(prox) ? `<button class="link" data-act="cancelarC" data-id="${prox.id}">Cancelar</button>` : '<span class="muted small">Cancelamento até 2h antes</span>'}
+        </div></section>` : `<section class="card"><p class="muted">Você não tem atendimento agendado.</p></section>`}
+      ${plano ? `<div class="plan-chip"><span>Plano <b>${esc(plano.nome)}</b></span><span class="muted">${vencTxt(c.vence)}</span></div>` : ''}
+      <div class="sec"><h2>Escolha um serviço</h2><small>${svcs.length} opções</small></div>
+      <div class="grid-serv">${svcs.map(s => `
+        <button class="serv" data-act="svcC" data-id="${s.id}">
+          <div class="ico">${ICONE(s.nome)}</div>
+          <div><b>${esc(s.nome)}</b><span>${s.dur} min</span></div>
+          <div class="pr">${coberto(plano,s) ? 'Incluso no plano' : brl(s.preco)}</div>
+        </button>`).join('')}</div>
+      <button class="link mt" style="margin-top:14px" data-act="histC">Ver histórico</button>`;
+  }
+  else if (CL.tela === 'agendar'){
+    const sv = svcById(CL.bk.sv);
+    const dias = diasDisponiveis(30);
+    if (!CL.bk.dia) CL.bk.dia = dias[0];
+    const dvis = dias.slice(CL.semana*7, CL.semana*7+7);
+    const livres = slotsLivres(CL.bk.dia, sv.dur);
+    const incl = coberto(plano, sv);
+    html = `
+      <div class="topbar">
+        <button class="ibtn" data-act="voltarC" aria-label="Voltar">←</button>
+        <div class="brand"><b>JM</b><small>BARBEARIA</small></div>
+        <span></span>
+      </div>
+      <p class="eyebrow">Agendamento</p>
+      <h1 class="t">Dia e <em>horário</em></h1>
+      <div class="sec"><h2>Dia</h2>
+        <div style="display:flex;gap:6px">
+          <button class="ibtn sm" data-act="semC" data-dir="-1" ${CL.semana>0?'':'disabled'}>‹</button>
+          <button class="ibtn sm" data-act="semC" data-dir="1" ${(CL.semana+1)*7<dias.length?'':'disabled'}>›</button>
+        </div></div>
+      <div class="days">${dvis.map(d => `<button class="day${d===CL.bk.dia?' on':''}" data-act="diaC" data-dia="${d}"><small>${diaSem(d)}</small><b>${d.slice(8)}</b></button>`).join('')}</div>
+      <div class="sec"><h2>Horários</h2><small>${livres.length} livres</small></div>
+      ${livres.length ? `<div class="slots">${livres.map(h => `<button class="slot${CL.bk.hora===h?' on':''}" data-act="horaC" data-hora="${h}">${h}</button>`).join('')}</div>` : '<p class="empty">Sem horários neste dia.</p>'}
+      <div class="card"><div class="summary"><div>
+        <span class="muted small">${esc(sv.nome)} · ${sv.dur} min</span>
+        <div class="pbig">${incl ? 'Incluso' : brl(sv.preco)}</div>
+        ${incl ? `<span class="small muted">Coberto pelo plano ${esc(plano.nome)}</span>` : ''}
+      </div><span class="small muted">${esc(DB.barbeiro.nome)}</span></div></div>
+      <button class="btn" data-act="confC" ${CL.bk.hora?'':'disabled'}>${CL.bk.hora ? `Confirmar ${diaSem(CL.bk.dia)} ${dataBR(CL.bk.dia)} às ${CL.bk.hora}` : 'Escolha um horário'}</button>`;
+  }
+  else if (CL.tela === 'confirmado'){
+    const k = CL.conf;
+    html = `<div class="done">
+      <div class="check">✓</div>
+      <h2>Horário <span>confirmado</span></h2>
+      <p class="muted small" style="margin-top:8px">Te esperamos na JM Barbearia Centro.</p>
+      <div class="card" style="width:100%;margin-top:20px;text-align:left">
+        <div class="trow"><span>Data</span><span>${diaSem(k.data)}, ${dataBR(k.data)}</span></div>
+        <div class="trow"><span>Horário</span><span>${k.hora}</span></div>
+        <div class="trow"><span>Serviço</span><span>${esc(k.servico)}</span></div>
+        <div class="trow"><span>Barbeiro</span><span>${esc(DB.barbeiro.nome)}</span></div>
+        <div class="trow"><span>Total</span><span class="d">${k.incl ? 'Incluso no plano' : brl(k.preco)}</span></div>
+      </div>
+      <button class="btn ghost" style="margin-top:20px" data-act="inicioC">Voltar ao início</button>
+    </div>`;
+  }
+  else if (CL.tela === 'historico'){
+    const hist = DB.ags.filter(a => a.cli === c.id && !ATIVOS.includes(a.status)).sort((a,b)=>(b.data+b.hora).localeCompare(a.data+a.hora)).slice(0,5);
+    html = `
+      <div class="topbar"><button class="ibtn" data-act="inicioC" aria-label="Voltar">←</button><div class="brand"><b>JM</b><small>BARBEARIA</small></div><span></span></div>
+      <p class="eyebrow">Últimos 5</p><h1 class="t">Seu <em>histórico</em></h1>
+      <div style="display:grid;gap:10px">${hist.length ? hist.map(h => `
+        <div class="item"><div class="meta"><b>${dataBR(h.data)} · ${h.hora} · ${esc(svcById(h.sv).nome)}</b><span class="muted small">${esc(DB.barbeiro.nome)}</span></div>
+        <span class="badge ${h.status}">${STAT[h.status]}</span></div>`).join('') : '<p class="empty">Nenhum atendimento anterior.</p>'}</div>`;
+  }
+  root.innerHTML = html;
+}
+function vencTxt(d){
+  if (!d) return '';
+  const n = diasAte(d);
+  if (n < 0) return `Venceu há ${-n} dia(s)`;
+  return `Vence em ${n} dia(s)`;
+}
+
+/* =====================================================================
+   CONTROLE DO BARBEIRO (celular e PC)
+   ===================================================================== */
+const BB = {dia: HOJE_S};
+function renderBarbeiro(){
+  const root = document.getElementById('barb');
+  const dias = [0,1,2,3,4,5,6].map(i => iso(addD(HOJE,i))).filter(d => new Date(d+'T12:00:00').getDay()!==0);
+  const lista = agendaDoDia(BB.dia);
+  const ativos = lista.filter(a => ATIVOS.includes(a.status)).length;
+  const concl = lista.filter(a => a.status==='concluido').length;
+  const prox = lista.find(a => a.status!=='concluido' && a.status!=='cancelado' && a.status!=='faltou' && !statusPassou(a));
+  root.innerHTML = `
+    <div class="bhead">
+      <div><p class="eyebrow">Controle do barbeiro</p><h1>Olá, <em>Bruno</em></h1><p class="muted small" style="margin-top:6px">Somente a sua agenda. Valores e comissões ficam no caixa.</p></div>
+      <div class="muted small" style="text-align:right">${new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'})}</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span>Atendimentos do dia</span><b>${lista.length}</b></div>
+      <div class="kpi"><span>Em aberto</span><b>${ativos}</b></div>
+      <div class="kpi"><span>Concluídos</span><b>${concl}</b></div>
+      <div class="kpi hi"><span>Próximo</span><b>${prox ? prox.hora : '—'}</b></div>
+    </div>
+    <div class="dayrow">${dias.map(d => `<button class="day${d===BB.dia?' on':''}" data-act="diaB" data-dia="${d}"><small>${diaSem(d)}</small><b>${d.slice(8)}</b></button>`).join('')}</div>
+    <div class="bgrid">${lista.length ? lista.map(a => {
+      const c = cliById(a.cli), s = svcById(a.sv);
+      const passou = statusPassou(a);
+      let acoes = '';
+      if (a.status==='agendado') acoes += `<button class="btn sm" data-act="stB" data-id="${a.id}" data-to="confirmado">Confirmar</button>`;
+      if (a.status==='confirmado') acoes += `<button class="btn sm" data-act="stB" data-id="${a.id}" data-to="em_atendimento">Iniciar</button>`;
+      if (['agendado','confirmado'].includes(a.status) && passou) acoes += `<button class="btn sm ghost" data-act="stB" data-id="${a.id}" data-to="faltou">Faltou</button>`;
+      if (a.status==='em_atendimento') acoes = `<span class="badge warn">Aguardando o caixa concluir</span>`;
+      if (a.status==='concluido') acoes = `<span class="badge concluido">Atendimento concluído</span>`;
+      if (a.status==='faltou') acoes = `<span class="badge bad">Cliente faltou</span>`;
+      if (a.status==='cancelado') acoes = `<span class="badge bad">Cancelado</span>`;
+      const now = a.status!=='concluido' && a.status!=='cancelado' && a.status!=='faltou' && a.id === (prox && prox.id);
+      return `<div class="bitem${now?' now':''}">
+        <div class="top"><span class="hora">${a.hora}</span><span class="badge ${a.status}">${STAT[a.status]}</span></div>
+        <div><b>${esc(s.nome)}</b> <span class="sub">· ${s.dur} min</span></div>
+        <div class="sub">${esc(c.nome)} · ${esc(c.tel)}</div>
+        <div class="acts">${acoes}</div>
+      </div>`;
+    }).join('') : '<p class="empty" style="grid-column:1/-1">Nenhum atendimento neste dia.</p>'}</div>`;
+}
+
+/* =====================================================================
+   PAINEL ADMIN (somente PC)
+   ===================================================================== */
+const AD = {page:'dash', cliFiltro:'todos', semana: 0};
+function setPage(p){
+  AD.page = p;
+  document.querySelectorAll('.snav').forEach(b => b.classList.toggle('on', b.dataset.page===p));
+  renderAdmin();
+}
+function renderAdmin(){
+  const el = document.getElementById('adm');
+  const f = {dash:pDash, caixa:pCaixa, servicos:pServicos, clientes:pClientes, planos:pPlanos, usuarios:pUsuarios, agenda:pAgenda}[AD.page];
+  el.innerHTML = f();
+}
+function mesAtual(a){ const d = new Date(a.data+'T12:00:00'); return d.getMonth()===HOJE.getMonth() && d.getFullYear()===HOJE.getFullYear(); }
+function metricas(){
+  const conc = DB.ags.filter(a => a.status==='concluido' && mesAtual(a));
+  const fat = conc.reduce((s,a)=>s+a.valor,0);
+  const com = conc.reduce((s,a)=>s+Math.round(a.valor*DB.barbeiro.comissao/100),0);
+  const desp = DB.caixa.movs.filter(m=>m.tipo==='despesa').reduce((s,m)=>s+m.valor,0);
+  const falt = DB.ags.filter(a => a.status==='faltou' && mesAtual(a)).length;
+  const canc = DB.ags.filter(a => a.status==='cancelado' && mesAtual(a)).length;
+  const ativosPlano = DB.clientes.filter(c => c.plano && c.ativo && diasAte(c.vence) >= 0);
+  const mrr = ativosPlano.reduce((s,c)=>s+planoById(c.plano).preco,0);
+  const aVencer = DB.clientes.filter(c => c.plano && c.ativo && diasAte(c.vence) >= 0 && diasAte(c.vence) <= 7);
+  const vencidos = DB.clientes.filter(c => c.plano && diasAte(c.vence) < 0);
+  // ocupação: horários ocupados na semana / horários disponíveis (seg–sáb, 24 blocos/dia)
+  let ocup=0, cap=0;
+  for (let i=0;i<7;i++){ const d=iso(addD(HOJE,i-3)); const dw=new Date(d+'T12:00:00').getDay(); if(dw===0) continue; cap+=24; ocup+=DB.ags.filter(a=>a.data===d && a.status!=='cancelado').length; }
+  return {fat, lucro: fat-com-desp, ticket: conc.length?Math.round(fat/conc.length):0, nconc:conc.length, falt, canc,
+    noshow: (conc.length+falt)?Math.round(falt/(conc.length+falt)*1000)/10:0, ocup: cap?Math.round(ocup/cap*100):0,
+    assin: ativosPlano.length, mrr, aVencer, vencidos, com, desp};
+}
+function pDash(){
+  const m = metricas();
+  // receita dos últimos 7 dias
+  const dias = [];
+  for (let i=6;i>=0;i--){ const d=iso(addD(HOJE,-i)); const v=DB.ags.filter(a=>a.data===d&&a.status==='concluido').reduce((s,a)=>s+a.valor,0); dias.push({d,v}); }
+  const max = Math.max(...dias.map(x=>x.v),1);
+  const pag = {};
+  DB.ags.filter(a=>a.status==='concluido'&&mesAtual(a)).forEach(a=>{ pag[a.pag]=(pag[a.pag]||0)+a.valor+a.gor; });
+  const maxP = Math.max(...Object.values(pag),1);
+  const ranking = [{nome:DB.barbeiro.nome, at:m.nconc, fat:m.fat, com:m.com}];
+  const serv = {};
+  DB.ags.filter(a=>a.status==='concluido'&&mesAtual(a)).forEach(a=>{ const n=svcById(a.sv).nome; serv[n]=serv[n]||{q:0,f:0}; serv[n].q++; serv[n].f+=a.valor; });
+  const servL = Object.entries(serv).sort((a,b)=>b[1].f-a[1].f);
+  return `
+    <div class="mhead"><div><p class="eyebrow">Dashboard</p><h1>Visão do <em>mês</em></h1></div>
+      <div class="muted small">Atualizado agora · ${HOJE.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div></div>
+    <div class="grid4">
+      <div class="stat hi"><span>Faturamento do mês</span><b>${brl(m.fat)}</b><small>${m.nconc} atendimentos concluídos</small></div>
+      <div class="stat"><span>Lucro estimado</span><b>${brl(m.lucro)}</b><small>após comissões e despesas</small></div>
+      <div class="stat"><span>Ticket médio</span><b>${brl(m.ticket)}</b><small>por atendimento</small></div>
+      <div class="stat"><span>Ocupação da agenda</span><b>${m.ocup}%</b><small>última e próxima semana</small></div>
+      <div class="stat"><span>MRR dos planos</span><b>${brl(m.mrr)}</b><small>${m.assin} assinantes ativos</small></div>
+      <div class="stat"><span>Clientes a vencer</span><b>${m.aVencer.length}</b><small>em até 7 dias</small></div>
+      <div class="stat"><span>Taxa de no-show</span><b>${m.noshow}%</b><small>${m.falt} faltas no mês</small></div>
+      <div class="stat"><span>Cancelamentos</span><b>${m.canc}</b><small>no mês</small></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel"><h2>Receita dos últimos 7 dias <small>concluídos</small></h2>
+        <div class="bars">${dias.map(x=>`<div class="bar"><em>${x.v?brl(x.v).replace('R$','').trim():''}</em><div class="fill" style="height:${Math.max(4,x.v/max*170)}px"></div><span>${dataBR(x.d)}</span></div>`).join('')}</div>
+      </div>
+      <div class="panel"><h2>Receita por pagamento <small>mês</small></h2>
+        ${Object.keys(pag).length ? Object.entries(pag).map(([k,v])=>`<div class="hbar"><span>${PAG[k]}</span><div class="track"><i style="width:${v/maxP*100}%"></i></div><b>${brl(v)}</b></div>`).join('') : '<p class="empty">Sem vendas no mês.</p>'}
+        <h2 style="margin-top:20px">Ranking de barbeiros</h2>
+        ${ranking.map(r=>`<div class="item"><div class="meta"><b>${esc(r.nome)}</b><span class="muted small">${r.at} atendimentos · comissão ${brl(r.com)}</span></div><b>${brl(r.fat)}</b></div>`).join('')}
+      </div>
+    </div>
+    <div class="panel"><h2>Serviços mais vendidos <small>mês</small></h2>
+      <table class="tbl"><tr><th>Serviço</th><th>Quantidade</th><th>Faturamento</th></tr>
+        ${servL.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v.q}</td><td>${brl(v.f)}</td></tr>`).join('') || '<tr><td colspan="3" class="empty">Sem dados.</td></tr>'}
+      </table></div>`;
+}
+function pCaixa(){
+  const cx = DB.caixa;
+  const movs = cx.movs;
+  const dinheiro = movs.filter(m=>m.tipo==='venda' && m.pag==='dinheiro').reduce((s,m)=>s+m.valor+m.gor,0);
+  const porPag = k => movs.filter(m=>m.tipo==='venda' && m.pag===k).reduce((s,m)=>s+m.valor+m.gor,0);
+  const sang = movs.filter(m=>m.tipo==='sangria').reduce((s,m)=>s+m.valor,0);
+  const sup = movs.filter(m=>m.tipo==='suprimento').reduce((s,m)=>s+m.valor,0);
+  const desp = movs.filter(m=>m.tipo==='despesa').reduce((s,m)=>s+m.valor,0);
+  const esperado = cx.fundo + dinheiro + sup - sang - desp;
+  const paraConcluir = agendaDoDia(HOJE_S).filter(a=>a.status==='em_atendimento');
+  const prontos = agendaDoDia(HOJE_S).filter(a=>a.status==='confirmado' && statusPassou(a)).length;
+  return `
+    <div class="mhead"><div><p class="eyebrow">Controle de caixa</p><h1>Caixa do <em>dia</em></h1></div>
+      <div>${cx.aberto ? '<span class="badge ok">Caixa aberto</span>' : '<span class="badge bad">Caixa fechado</span>'}</div></div>
+    ${!cx.aberto ? `
+      <div class="panel" style="max-width:520px"><h2>Abrir caixa</h2>
+        <form class="form" data-form="abrirCaixa">
+          <label class="lbl full">Fundo inicial (R$)<input name="fundo" value="200,00" required></label>
+          <button class="btn" type="submit">Abrir caixa</button>
+        </form></div>` : `
+    <div class="grid4">
+      <div class="stat"><span>Fundo inicial</span><b>${brl(cx.fundo)}</b></div>
+      <div class="stat"><span>Dinheiro</span><b>${brl(dinheiro)}</b></div>
+      <div class="stat"><span>PIX</span><b>${brl(porPag('pix'))}</b></div>
+      <div class="stat"><span>Débito / Crédito</span><b>${brl(porPag('debito')+porPag('credito'))}</b></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="stat hi"><span>Esperado em dinheiro</span><b>${brl(esperado)}</b><small>fundo + dinheiro + suprimento − sangria − despesa</small></div>
+      <div class="stat"><span>Atendimentos para concluir</span><b>${paraConcluir.length}</b><small>em atendimento agora</small></div>
+      <div class="stat"><span>Faltas a marcar</span><b>${prontos}</b><small>já passaram do horário</small></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div>
+        <div class="panel"><h2>Concluir atendimentos <small>registra venda</small></h2>
+          ${paraConcluir.length ? paraConcluir.map(a=>`
+            <div class="item" style="margin-bottom:10px"><div class="meta"><b>${a.hora} · ${esc(svcById(a.sv).nome)}</b><span class="muted small">${esc(cliById(a.cli).nome)} · ${brl(a.valor)}</span></div>
+              <form class="inline" data-form="concluir" data-id="${a.id}" style="width:100%;margin-top:8px">
+                <select name="pag" required><option value="">Pagamento</option>${Object.entries(PAG).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select>
+                <input name="gor" placeholder="Gorjeta R$" inputmode="decimal">
+                <button class="btn sm" type="submit">Concluir</button>
+              </form></div>`).join('') : '<p class="empty">Nenhum atendimento em andamento.</p>'}
+        </div>
+        <div class="panel"><h2>Lançamentos do dia</h2>
+          ${movs.slice().reverse().map(m=>`<div class="mov"><div><b>${m.tipo.toUpperCase()}${m.pag?' · '+PAG[m.pag]:''}</b> <span class="muted small">${m.hora}</span><small>${esc(m.motivo)}</small></div><b>${m.tipo==='venda'||m.tipo==='suprimento'?'+':'−'} ${brl(m.valor+(m.gor||0))}</b></div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="panel"><h2>Movimentação</h2>
+          <form class="form" data-form="movCaixa">
+            <label class="lbl full">Tipo<select name="tipo"><option value="sangria">Sangria</option><option value="suprimento">Suprimento</option><option value="despesa">Despesa</option></select></label>
+            <label class="lbl full">Valor (R$)<input name="valor" inputmode="decimal" required></label>
+            <label class="lbl full">Motivo (obrigatório)<input name="motivo" required></label>
+            <button class="btn" type="submit">Registrar</button>
+          </form></div>
+        <div class="panel"><h2>Fechar caixa</h2>
+          <form class="form" data-form="fecharCaixa">
+            <label class="lbl full">Valor contado em dinheiro (R$)<input name="contado" inputmode="decimal" required></label>
+            <label class="lbl full">Justificativa (se houver diferença)<input name="just"></label>
+            <button class="btn ghost" type="submit">Fechar caixa</button>
+          </form>
+          <p class="small muted" style="margin-top:10px">Não é possível fechar com atendimento em andamento.</p>
+        </div>
+      </div>
+    </div>`}`;
+}
+function pServicos(){
+  return `
+    <div class="mhead"><div><p class="eyebrow">Cadastro</p><h1>Serviços</h1></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>Lista de serviços <small>${DB.servicos.filter(s=>s.ativo).length} ativos</small></h2>
+        <table class="tbl"><tr><th>Serviço</th><th>Duração</th><th>Preço</th><th>Status</th><th></th></tr>
+          ${DB.servicos.map(s=>`<tr><td><b>${esc(s.nome)}</b></td><td>${s.dur} min</td><td>${brl(s.preco)}</td>
+            <td><span class="badge ${s.ativo?'ok':'inativo'}">${s.ativo?'Ativo':'Inativo'}</span></td>
+            <td><button class="btn sm ${s.ativo?'ghost':''}" data-act="svcToggle" data-id="${s.id}">${s.ativo?'Inativar':'Ativar'}</button></td></tr>`).join('')}
+        </table>
+        <p class="small muted" style="margin-top:10px">Serviço inativo não aparece para o cliente e não pode ser vendido.</p>
+      </div>
+      <div class="panel"><h2>Novo serviço</h2>
+        <form class="form" data-form="novoServico">
+          <label class="lbl full">Nome<input name="nome" required></label>
+          <label class="lbl">Duração (min)<input name="dur" inputmode="numeric" required></label>
+          <label class="lbl">Preço (R$)<input name="preco" inputmode="decimal" required></label>
+          <button class="btn full" type="submit">Cadastrar serviço</button>
+        </form></div>
+    </div>`;
+}
+function statusCli(c){
+  if (!c.ativo) return {t:'Inativo', k:'inativo'};
+  if (!c.plano) return {t:'Sem plano', k:''};
+  const n = diasAte(c.vence);
+  if (n < 0) return {t:'Plano vencido', k:'bad'};
+  if (n <= 7) return {t:'A vencer', k:'warn'};
+  return {t:'Plano em dia', k:'ok'};
+}
+function pClientes(){
+  const filtros = {todos:'Todos', plano:'Com plano', vencer:'A vencer', vencidos:'Vencidos', inativos:'Inativos'};
+  let lista = DB.clientes.slice();
+  if (AD.cliFiltro==='plano') lista = lista.filter(c=>c.plano && c.ativo);
+  if (AD.cliFiltro==='vencer') lista = lista.filter(c=>c.plano && c.ativo && diasAte(c.vence)>=0 && diasAte(c.vence)<=7);
+  if (AD.cliFiltro==='vencidos') lista = lista.filter(c=>c.plano && diasAte(c.vence)<0);
+  if (AD.cliFiltro==='inativos') lista = lista.filter(c=>!c.ativo);
+  const q = (AD.cliQ||'').toLowerCase();
+  if (q) lista = lista.filter(c=>c.nome.toLowerCase().includes(q) || c.tel.includes(q));
+  return `
+    <div class="mhead"><div><p class="eyebrow">Cadastro</p><h1>Clientes</h1></div>
+      <div class="muted small">${DB.clientes.filter(c=>c.ativo).length} ativos · ${DB.clientes.filter(c=>!c.ativo).length} inativos</div></div>
+    <div class="search">
+      <input placeholder="Buscar por nome ou telefone" value="${esc(AD.cliQ||'')}" data-input="cliQ">
+      <div class="filters">${Object.entries(filtros).map(([k,v])=>`<button class="fchip${AD.cliFiltro===k?' on':''}" data-act="filtroCli" data-f="${k}">${v}</button>`).join('')}</div>
+    </div>
+    <div class="grid2">
+      <div class="panel" style="padding:8px 18px">
+        <table class="tbl"><tr><th>Cliente</th><th>Contato</th><th>Plano</th><th>Vencimento</th><th>Situação</th><th></th></tr>
+          ${lista.map(c=>{ const s=statusCli(c); const p=planoById(c.plano); return `<tr>
+            <td><b>${esc(c.nome)}</b></td>
+            <td class="small muted">${esc(c.tel)}<br>${esc(c.email||'')}</td>
+            <td>${p?esc(p.nome):'<span class="muted">—</span>'}</td>
+            <td>${c.vence?dataBR(iso(c.vence)):'—'}</td>
+            <td><span class="badge ${s.k}">${s.t}</span></td>
+            <td><div class="acts">
+              ${c.ativo ? `<button class="btn sm ghost" data-act="inativarCli" data-id="${c.id}">Inativar</button>` : `<button class="btn sm" data-act="reativarCli" data-id="${c.id}">Reativar</button>`}
+              ${c.plano && c.ativo ? `<button class="btn sm" data-act="renovarCli" data-id="${c.id}">Renovar</button><button class="btn sm ghost" data-act="cancelPlanoCli" data-id="${c.id}">Cancelar plano</button>` : ''}
+            </div></td></tr>`; }).join('') || '<tr><td colspan="6" class="empty">Nenhum cliente nesta lista.</td></tr>'}
+        </table>
+        ${c_assina()}
+      </div>
+      <div>
+        <div class="panel"><h2>Assinar plano</h2>
+          <form class="form" data-form="assinarPlano">
+            <label class="lbl full">Cliente<select name="cli">${DB.clientes.filter(c=>c.ativo).map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label>
+            <label class="lbl full">Plano<select name="plano">${DB.planos.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)} · ${brl(p.preco)}/mês</option>`).join('')}</select></label>
+            <button class="btn" type="submit">Assinar</button>
+          </form></div>
+        <div class="panel"><h2>Novo cliente</h2>
+          <form class="form" data-form="novoCliente">
+            <label class="lbl full">Nome<input name="nome" required></label>
+            <label class="lbl">Telefone<input name="tel" required></label>
+            <label class="lbl">E-mail<input name="email" type="email"></label>
+            <label class="lbl full">Plano (opcional)<select name="plano"><option value="">Sem plano</option>${DB.planos.filter(p=>p.ativo).map(p=>`<option value="${p.id}">${esc(p.nome)}</option>`).join('')}</select></label>
+            <button class="btn" type="submit">Cadastrar cliente</button>
+          </form></div>
+      </div>
+    </div>`;
+}
+function c_assina(){ return ''; }
+function pPlanos(){
+  return `
+    <div class="mhead"><div><p class="eyebrow">Assinaturas</p><h1>Planos</h1></div>
+      <div class="muted small">${DB.clientes.filter(c=>c.plano&&c.ativo).length} clientes com plano ativo</div></div>
+    <div class="grid2">
+      <div>
+        <div class="plans">${DB.planos.map(p=>{ const n = DB.clientes.filter(c=>c.plano===p.id&&c.ativo).length; return `
+          <div class="plancard${p.gold?' gold':''}">
+            <p class="eyebrow">${p.gold?'Mais vendido':'Plano'}</p>
+            <h3>${esc(p.nome)}</h3>
+            <div class="p">${brl(p.preco)} <small>/ ${Math.round(p.dias/30)} mês</small></div>
+            <p>${esc(p.desc)}</p>
+            <div class="small muted">Cobre: ${p.cobre==='corte'?'cortes':'barbas'} · ${p.cortes>=99?'ilimitado':p.cortes+' por mês'}</div>
+            <div class="foot"><span class="badge ${p.ativo?'ok':'inativo'}">${p.ativo?'Ativo':'Inativo'}</span><span class="small"><b>${n}</b> assinantes</span></div>
+            <button class="btn sm ghost" data-act="planoToggle" data-id="${p.id}">${p.ativo?'Desativar plano':'Ativar plano'}</button>
+          </div>`; }).join('')}</div>
+      </div>
+      <div class="panel"><h2>Cadastrar plano</h2>
+        <form class="form" data-form="novoPlano">
+          <label class="lbl full">Nome do plano<input name="nome" required></label>
+          <label class="lbl">Preço mensal (R$)<input name="preco" inputmode="decimal" required></label>
+          <label class="lbl">Validade (dias)<input name="dias" inputmode="numeric" value="30" required></label>
+          <label class="lbl">Cobre<select name="cobre"><option value="corte">Cortes</option><option value="barba">Barbas</option></select></label>
+          <label class="lbl">Quantidade por mês<input name="cortes" inputmode="numeric" value="2" required></label>
+          <label class="lbl full">Descrição<textarea name="desc" rows="3" placeholder="Ex.: 2 cortes por mês com agendamento prioritário"></textarea></label>
+          <button class="btn full" type="submit">Cadastrar plano</button>
+        </form></div>
+    </div>`;
+}
+function pUsuarios(){
+  return `
+    <div class="mhead"><div><p class="eyebrow">Acesso</p><h1>Usuários</h1></div></div>
+    <div class="grid2">
+      <div class="panel"><h2>Usuários do sistema <small>${DB.usuarios.filter(u=>u.ativo).length} ativos</small></h2>
+        <table class="tbl"><tr><th>Nome</th><th>Login</th><th>Perfil</th><th>Status</th><th></th></tr>
+          ${DB.usuarios.map(u=>`<tr><td><b>${esc(u.nome)}</b></td><td>${esc(u.login)}</td><td>${esc(u.perfil)}</td>
+          <td><span class="badge ${u.ativo?'ok':'inativo'}">${u.ativo?'Ativo':'Inativo'}</span></td>
+          <td>${u.login==='admin'?'<span class="muted small">—</span>':`<button class="btn sm ${u.ativo?'ghost':''}" data-act="userToggle" data-id="${u.id}">${u.ativo?'Desativar':'Ativar'}</button>`}</td></tr>`).join('')}
+        </table>
+        <p class="small muted" style="margin-top:10px">Permissões: Admin vê tudo · Caixa acessa agenda, clientes e caixa · Barbeiro vê só a própria agenda · Cliente agenda e cancela os próprios horários.</p>
+      </div>
+      <div class="panel"><h2>Novo usuário</h2>
+        <form class="form" data-form="novoUsuario">
+          <label class="lbl full">Nome completo<input name="nome" required></label>
+          <label class="lbl">Login<input name="login" required></label>
+          <label class="lbl">Senha inicial<input name="senha" type="password" minlength="6" required></label>
+          <label class="lbl full">Perfil<select name="perfil"><option>Caixa</option><option>Barbeiro</option><option>Cliente</option><option>Admin</option></select></label>
+          <button class="btn full" type="submit">Cadastrar usuário</button>
+        </form></div>
+    </div>`;
+}
+function pAgenda(){
+  const lista = agendaDoDia(AD.agDia || HOJE_S);
+  const dias = [0,1,2,3,4,5].map(i=>iso(addD(HOJE,i))).filter(d=>new Date(d+'T12:00:00').getDay()!==0);
+  return `
+    <div class="mhead"><div><p class="eyebrow">Operação</p><h1>Agenda do <em>dia</em></h1></div>
+      <div class="filters">${dias.map(d=>`<button class="fchip${(AD.agDia||HOJE_S)===d?' on':''}" data-act="agDia" data-d="${d}">${diaSem(d)} ${d.slice(8)}/${d.slice(5,7)}</button>`).join('')}</div></div>
+    <div class="panel" style="padding:8px 18px"><table class="tbl">
+      <tr><th>Horário</th><th>Cliente</th><th>Serviço</th><th>Barbeiro</th><th>Status</th><th>Valor</th><th></th></tr>
+      ${lista.map(a=>{ const c=cliById(a.cli); let ac=''; if(ATIVOS.includes(a.status)) ac=`<button class="btn sm ghost" data-act="cancelAdm" data-id="${a.id}">Cancelar</button>`; return `<tr>
+        <td><b>${a.hora}</b></td><td>${esc(c.nome)}</td><td>${esc(svcById(a.sv).nome)}</td><td>${esc(DB.barbeiro.nome)}</td>
+        <td><span class="badge ${a.status}">${STAT[a.status]}</span></td><td>${brl(a.valor)}</td><td>${ac}</td></tr>`; }).join('') || '<tr><td colspan="7" class="empty">Sem agendamentos.</td></tr>'}
+    </table></div>`;
+}
+
+/* =====================================================================
+   AÇÕES
+   ===================================================================== */
+function setTheme(t){
+  document.documentElement.dataset.theme = t;
+  document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('on', b.dataset.themeSet === t));
+  try { localStorage.setItem('jm-tema', t); } catch(e) {}
+  renderCliente(); renderBarbeiro(); renderAdmin();
+}
+const ACT = {
+  // cliente
+  tema(){ setTheme(document.documentElement.dataset.theme==='light' ? 'dark' : 'light'); },
+  svcC(el){ CL.bk = {sv:Number(el.dataset.id), dia:null, hora:null}; CL.semana=0; CL.tela='agendar'; renderCliente(); },
+  diaC(el){ CL.bk.dia = el.dataset.dia; CL.bk.hora = null; renderCliente(); },
+  semC(el){ CL.semana = Math.max(0, CL.semana + Number(el.dataset.dir)); CL.bk.dia=null; CL.bk.hora=null; renderCliente(); },
+  horaC(el){ CL.bk.hora = el.dataset.hora; renderCliente(); },
+  voltarC(){ CL.tela='home'; renderCliente(); },
+  inicioC(){ CL.tela='home'; renderCliente(); },
+  histC(){ CL.tela='historico'; renderCliente(); },
+  confC(){
+    const sv = svcById(CL.bk.sv);
+    const c = CL.cliente;
+    if (DB.ags.some(a => a.cli===c.id && ATIVOS.includes(a.status))) return toast('Você já tem um agendamento ativo.', true);
+    const plano = planoById(c.plano);
+    const incl = coberto(plano, sv);
+    DB.ags.push({id:idNum(), data:CL.bk.dia, hora:CL.bk.hora, sv:sv.id, cli:c.id, status:'agendado', pag:null, gor:0, valor: incl?0:sv.preco});
+    CL.conf = {servico:sv.nome, data:CL.bk.dia, hora:CL.bk.hora, preco:sv.preco, incl};
+    CL.tela = 'confirmado'; CL.bk = null;
+    renderCliente(); renderBarbeiro();
+    toast('Horário confirmado!');
+  },
+  cancelarC(el){
+    const a = DB.ags.find(x=>x.id===Number(el.dataset.id));
+    if (!a || !podeCancelar(a)) return toast('Prazo de cancelamento encerrado (até 2h antes).', true);
+    a.status = 'cancelado'; renderCliente(); renderBarbeiro(); toast('Atendimento cancelado.');
+  },
+  sairC(){ toast('Demonstração: sair não se aplica aqui.'); },
+  // barbeiro
+  diaB(el){ BB.dia = el.dataset.dia; renderBarbeiro(); },
+  stB(el){
+    const a = DB.ags.find(x=>x.id===Number(el.dataset.id));
+    const to = el.dataset.to;
+    if (to==='faltou' && !statusPassou(a)) return toast('Falta só pode ser marcada após o horário.', true);
+    a.status = to; renderBarbeiro(); renderAdmin();
+    toast(to==='faltou' ? 'Falta registrada.' : 'Status atualizado.');
+  },
+  // admin
+  filtroCli(el){ AD.cliFiltro = el.dataset.f; renderAdmin(); },
+  svcToggle(el){ const s = svcById(Number(el.dataset.id)); s.ativo = !s.ativo; renderAdmin(); toast(s.ativo?'Serviço ativado.':'Serviço inativado.'); },
+  inativarCli(el){ const c = cliById(Number(el.dataset.id)); c.ativo = false; renderAdmin(); toast(c.nome+' inativado.'); },
+  reativarCli(el){ const c = cliById(Number(el.dataset.id)); c.ativo = true; renderAdmin(); toast(c.nome+' reativado.'); },
+  renovarCli(el){ const c = cliById(Number(el.dataset.id)); const p = planoById(c.plano); const base = diasAte(c.vence)>0 ? c.vence : HOJE; c.vence = addD(base, p.dias); renderAdmin(); toast('Plano renovado até '+dataBR(iso(c.vence))+'.'); },
+  cancelPlanoCli(el){ const c = cliById(Number(el.dataset.id)); c.plano = null; c.vence = null; renderAdmin(); toast('Plano cancelado.'); },
+  planoToggle(el){ const p = planoById(Number(el.dataset.id)); p.ativo = !p.ativo; renderAdmin(); toast(p.ativo?'Plano ativado.':'Plano desativado.'); },
+  userToggle(el){ const u = DB.usuarios.find(x=>x.id===Number(el.dataset.id)); u.ativo = !u.ativo; renderAdmin(); toast(u.ativo?'Usuário ativado.':'Usuário desativado.'); },
+  agDia(el){ AD.agDia = el.dataset.d; renderAdmin(); },
+  cancelAdm(el){ const a = DB.ags.find(x=>x.id===Number(el.dataset.id)); a.status='cancelado'; renderAdmin(); renderBarbeiro(); toast('Agendamento cancelado.'); },
+};
+
+const FORM = {
+  abrirCaixa(f){ DB.caixa.aberto = true; DB.caixa.fundo = Math.round(parseFloat(f.fundo.value.replace(/\./g,'').replace(',','.'))*100)||0; DB.caixa.movs = []; renderAdmin(); toast('Caixa aberto.'); },
+  movCaixa(f){
+    const v = Math.round(parseFloat(f.valor.value.replace(',','.'))*100);
+    if (!v || v<=0) return toast('Informe um valor válido.', true);
+    if (!f.motivo.value.trim()) return toast('Sangria, suprimento e despesa exigem motivo.', true);
+    DB.caixa.movs.push({tipo:f.tipo.value, valor:v, gor:0, pag:null, motivo:f.motivo.value.trim(), hora:horaDe(agora())});
+    renderAdmin(); toast('Lançamento registrado.');
+  },
+  fecharCaixa(f){
+    if (DB.ags.some(a=>a.data===HOJE_S && a.status==='em_atendimento')) return toast('Há atendimento em andamento. Conclua antes de fechar.', true);
+    const cx = DB.caixa;
+    const dinheiro = cx.movs.filter(m=>m.tipo==='venda'&&m.pag==='dinheiro').reduce((s,m)=>s+m.valor+m.gor,0);
+    const sang = cx.movs.filter(m=>m.tipo==='sangria').reduce((s,m)=>s+m.valor,0);
+    const sup = cx.movs.filter(m=>m.tipo==='suprimento').reduce((s,m)=>s+m.valor,0);
+    const desp = cx.movs.filter(m=>m.tipo==='despesa').reduce((s,m)=>s+m.valor,0);
+    const esperado = cx.fundo + dinheiro + sup - sang - desp;
+    const contado = Math.round(parseFloat(f.contado.value.replace(/\./g,'').replace(',','.'))*100);
+    const dif = contado - esperado;
+    if (dif !== 0 && !f.just.value.trim()) return toast(`Diferença de ${brl(dif)}: justificativa obrigatória.`, true);
+    cx.aberto = false; renderAdmin();
+    toast(dif ? `Caixa fechado com diferença de ${brl(dif)} (justificada).` : 'Caixa fechado sem diferença.');
+  },
+  concluir(f){
+    const a = DB.ags.find(x=>x.id===Number(f.dataset.id));
+    if (!DB.caixa.aberto) return toast('Abra o caixa para concluir atendimentos.', true);
+    if (!f.pag.value) return toast('Escolha a forma de pagamento.', true);
+    const gor = f.gor.value ? Math.round(parseFloat(f.gor.value.replace(',','.'))*100) : 0;
+    a.status='concluido'; a.pag=f.pag.value; a.gor=gor;
+    DB.caixa.movs.push({tipo:'venda', valor:a.valor, gor, pag:a.pag, motivo:`${svcById(a.sv).nome} · ${cliById(a.cli).nome}`, hora:horaDe(agora())});
+    renderAdmin(); renderBarbeiro(); toast('Atendimento concluído e lançado no caixa.');
+  },
+  novoServico(f){
+    const preco = Math.round(parseFloat(f.preco.value.replace(',','.'))*100);
+    DB.servicos.push({id:idNum(), nome:f.nome.value.trim(), dur:Number(f.dur.value), preco, ativo:true});
+    renderAdmin(); renderCliente(); toast('Serviço cadastrado.');
+  },
+  novoCliente(f){
+    const plano = f.plano.value ? Number(f.plano.value) : null;
+    const p = plano ? planoById(plano) : null;
+    DB.clientes.push({id:idNum(), nome:f.nome.value.trim(), tel:f.tel.value, email:f.email.value, plano, vence: p ? addD(HOJE,p.dias) : null, ativo:true, login:''});
+    renderAdmin(); toast('Cliente cadastrado.');
+  },
+  assinarPlano(f){
+    const c = cliById(Number(f.cli.value)); const p = planoById(Number(f.plano.value));
+    c.plano = p.id; c.vence = addD(HOJE, p.dias); renderAdmin(); toast(`${c.nome} assinou ${p.nome}.`);
+  },
+  novoPlano(f){
+    const preco = Math.round(parseFloat(f.preco.value.replace(',','.'))*100);
+    DB.planos.push({id:idNum(), nome:f.nome.value.trim(), preco, dias:Number(f.dias.value)||30, cortes:Number(f.cortes.value)||1, desc:f.desc.value||'Plano personalizado.', ativo:true, gold:false, cobre:f.cobre.value});
+    renderAdmin(); toast('Plano cadastrado.');
+  },
+  novoUsuario(f){
+    DB.usuarios.push({id:idNum(), nome:f.nome.value.trim(), login:f.login.value.trim(), perfil:f.perfil.value, ativo:true});
+    renderAdmin(); toast('Usuário cadastrado. A senha é guardada com hash no sistema real.');
+  },
+  novoPlanoFake(){},
+};
+
+/* ===== roteamento de apresentação ===== */
+function go(v){
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on', b.dataset.go===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  if (v==='cliente') { CL.tela='home'; renderCliente(); }
+  if (v==='barbeiro') renderBarbeiro();
+  if (v==='admin') renderAdmin();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-theme-set]');
+  if (t) return setTheme(t.dataset.themeSet);
+  const g = e.target.closest('[data-go]');
+  if (g) return go(g.dataset.go);
+  const p = e.target.closest('[data-page]');
+  if (p && p.classList.contains('snav')) return setPage(p.dataset.page);
+  const a = e.target.closest('[data-act]');
+  if (a && !a.disabled && ACT[a.dataset.act]) { ACT[a.dataset.act](a); }
+});
+document.addEventListener('submit', e => {
+  const f = e.target;
+  if (!f.dataset || !f.dataset.form) return;
+  e.preventDefault();
+  const fn = FORM[f.dataset.form];
+  if (fn) { try { fn(f); } catch(err){ toast('Revise os campos preenchidos.', true); } }
+});
+document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.input==='cliQ'){
+    AD.cliQ = e.target.value;
+    const pos = e.target.selectionStart;
+    renderAdmin();
+    const el = document.querySelector('[data-input="cliQ"]');
+    if (el){ el.focus(); el.setSelectionRange(pos,pos); }
+  }
+});
+
+let temaSalvo = 'dark';
+try { temaSalvo = localStorage.getItem('jm-tema') || 'dark'; } catch(e) {}
+document.documentElement.dataset.theme = temaSalvo;
+document.querySelectorAll('[data-theme-set]').forEach(b => b.classList.toggle('on', b.dataset.themeSet === temaSalvo));
+renderCliente();
+renderBarbeiro();
+renderAdmin();
+</script>
 </body>
 </html>
