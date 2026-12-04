@@ -562,6 +562,33 @@ textarea.in{padding:10px;min-height:90px;width:100%}
 }
 .tab{flex:0 0 auto}
 @media (max-width:700px){.fbar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 62px)}.fbar{padding:12px}.kpi b{font-size:26px}.ph h1{font-size:34px}.pdv .comanda .hd h2{font-size:24px}.quick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.quick button{flex:0 0 auto}}
+/* Tema claro/escuro para apresentação, app do cliente e barbeiro */
+.theme-toggle{width:38px;height:38px;border-radius:50%;border:1px solid var(--kl);display:inline-grid;place-items:center;font-size:17px;font-weight:800;color:var(--kt);background:var(--k2);flex:0 0 auto}
+.theme-toggle:hover{border-color:var(--red);color:#fff}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="light"] body,html[data-theme="light"] #v-home,html[data-theme="light"] #v-barbeiro,html[data-theme="light"] #v-cliente{--k:#f3f0e9;--k2:#fffdf8;--k3:#ebe5d8;--kl:#d4cdbf;--kt:#161616;--km:#686258;--paper:#f3f0e9;--card:#fffdf8;--ink:#141414;--mut:#686258}
+html[data-theme="light"] #v-home .band:not(.red):not(.paper),html[data-theme="light"] #v-barbeiro,html[data-theme="light"] #v-cliente{background:var(--k);color:var(--kt)}
+html[data-theme="light"] .top,html[data-theme="light"] .top-in,html[data-theme="light"] .scr,html[data-theme="light"] .app,html[data-theme="light"] .tbar,html[data-theme="light"] .afoot{background:#fffdf8;color:#161616}
+html[data-theme="light"] .phone{background:#ddd4c3;border-color:#bfb5a3}
+html[data-theme="light"] .scr{border:1px solid #d4cdbf}
+html[data-theme="light"] .tbar,html[data-theme="light"] .afoot{border-top-color:#d4cdbf}
+html[data-theme="light"] .tbar button{color:#686258}
+html[data-theme="light"] .tbar button.on{color:#161616}
+html[data-theme="light"] .again,html[data-theme="light"] .bone,html[data-theme="light"] .pick,html[data-theme="light"] .stamps,html[data-theme="light"] .plan,html[data-theme="light"] .aside .box,html[data-theme="light"] .rnote,html[data-theme="light"] .blk{background:#fffdf8;border-color:#d4cdbf;color:#161616}
+html[data-theme="light"] .again b,html[data-theme="light"] .afoot .sum b,html[data-theme="light"] .bav.on,html[data-theme="light"] .bone b,html[data-theme="light"] .pick b{color:#161616}
+html[data-theme="light"] .day,html[data-theme="light"] .slot,html[data-theme="light"] .bav i,html[data-theme="light"] .add{background:#ebe5d8;border-color:#d4cdbf;color:#161616}
+html[data-theme="light"] .back{border-color:#d4cdbf}
+html[data-theme="light"] .br .nt,html[data-theme="light"] .br.gap div{background:#f3f0e9;color:#161616;border-color:#d4cdbf}
+
+/* Bloqueio em celular: Caixa e Gestão somente em telas grandes */
+.mobile-admin-lock{display:none}
+@media (max-width:700px){
+ .mobile-admin-lock{display:flex;min-height:calc(100vh - 68px);align-items:center;justify-content:center;padding:28px 20px;background:#0c0c0c;text-align:center}
+ .mobile-admin-lock .lock-card{max-width:420px;border:1px solid #2c2c2c;border-radius:10px;background:#151515;padding:28px 20px;color:#f2efe9}
+ .mobile-admin-lock .lock-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#2a1214;color:#ff6a72;border:1px solid #d1121e;font-size:30px}
+ .mobile-admin-lock h2{font:900 34px/.95 var(--disp);text-transform:uppercase;margin-bottom:12px}
+ .mobile-admin-lock p{color:#cfc9bf;margin-bottom:18px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -614,6 +641,7 @@ textarea.in{padding:10px;min-height:90px;width:100%}
       <button class="tab" data-go="barbeiro">Barbeiro</button>
       <button class="tab" data-go="admin">Gestão e caixa</button>
     </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema claro ou escuro" title="Alternar tema">☾</button>
     <span class="demo">Demonstração com dados fictícios</span>
   </div>
   <div class="pole"></div>
@@ -1093,7 +1121,9 @@ PG.hoje=()=>{const k=AD.hp;const[de,ate]=per(k);const[pde,pate]=perAnt(k);const 
   <div class="pn"><h2>O que mais vende<small>no período</small></h2><div class="scroll"><table class="t"><thead><tr><th>Item</th><th class="n">Qtd.</th><th class="n">Total</th></tr></thead><tbody>${svl.map(([n,v])=>`<tr><td>${esc(n)} ${v.t==='p'?'<span class="tg">produto</span>':''}</td><td class="n">${v.q}</td><td class="n">${R(v.f)}</td></tr>`).join('')}</tbody></table></div></div></div>`;};
 
 PG.agenda=()=>{const d=AD.ad;const ds=[];for(let i=-1;ds.length<8;i++){const x=addD(HOJE,i);if(dow(x))ds.push(x);}
- const ab=AD.ab||(matchMedia('(max-width:700px)').matches?1:0);const bs=ab?BARB.filter(b=>b.id===ab):BARB;const l=AG.filter(a=>a.d===d&&a.st!=='cancelado');
+ const ab=AD.ab||(matchMedia('(max-width:700px)').matches?1:0);
+ if (!AD.ab) AD.ab=AD.ab||1;
+const bs=ab?BARB.filter(b=>b.id===ab):BARB;const l=AG.filter(a=>a.d===d&&a.st!=='cancelado');
  const liv=bs.reduce((s,b)=>s+occ(d,b.id).filter((x,i)=>!x&&(d>HOJE||(d===HOJE&&i>SNOW))).length,0);
  let g=`<div class="ag${bs.length===1?' one':''}" style="grid-template-columns:60px repeat(${bs.length},minmax(150px,1fr));grid-template-rows:44px repeat(24,34px)"><div class="ag-h" style="grid-column:1"></div>`;
  bs.forEach((b,i)=>{g+=`<div class="ag-h" style="grid-column:${i+2}">${esc(b.ap)}<small>${l.filter(a=>a.b===b.id).length} marcados</small></div>`;});
@@ -1417,6 +1447,17 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.dataset&&f.dataset.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fechaDw();});
 
 rHome();rCli();rBarb();rAdm();
+
+/* Tema claro/escuro persistente */
+const themeToggle=$('#themeToggle');
+function applyTheme(theme){document.documentElement.dataset.theme=theme;if(themeToggle)themeToggle.textContent=theme==='dark'?'☾':'☀';}
+let savedTheme=localStorage.getItem('jm-theme')||'dark';applyTheme(savedTheme);
+if(themeToggle)themeToggle.addEventListener('click',()=>{savedTheme=savedTheme==='dark'?'light':'dark';localStorage.setItem('jm-theme',savedTheme);applyTheme(savedTheme);});
+
+/* Bloqueio da Gestão/Caixa em celulares */
+const adminView=$('#v-admin'),adminOriginal=adminView.innerHTML;
+function mobileAdminLock(){const mobile=window.matchMedia('(max-width:700px)').matches;if(!adminView)return;if(mobile){if(!adminView.querySelector('.mobile-admin-lock'))adminView.innerHTML=`<div class="mobile-admin-lock"><div class="lock-card"><div class="lock-icon">▣</div><h2>Procure uma tela maior</h2><p>O modelo de Caixa e Gestão é exibido apenas em computadores ou telas grandes. Use um notebook ou tablet em modo paisagem.</p><button class="b o" data-go="home">Voltar à apresentação</button></div></div>`;}else if(adminView.querySelector('.mobile-admin-lock')){adminView.innerHTML=adminOriginal;rAdm();}}
+mobileAdminLock();window.addEventListener('resize',mobileAdminLock);
 }
 </script>
 </body>
