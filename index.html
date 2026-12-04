@@ -177,7 +177,22 @@ h2.big{font:900 clamp(36px,4.4vw,58px)/.95 var(--disp);text-transform:uppercase;
 .srow b{display:block;font-size:15.5px}
 .srow span{font-size:13px;color:var(--km)}
 .srow em{font-style:normal;font-weight:700;white-space:nowrap}
-.srow em.cl{color:#ff6a72}
+.srow em.inc{color:#ff6a72}
+.afoot .sum b.inc{color:#ff6a72;font-size:22px}
+.steps{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--km)}
+.steps i{width:26px;height:4px;border-radius:2px;background:#2e2e2e}
+.steps i.on{background:var(--red)}
+.steps span{margin-left:6px}
+.bone{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border:1px solid #2a2a2a;border-radius:8px;background:#171717}
+.bone i{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:#2a1214;border:2px solid var(--red);display:grid;place-items:center;font:800 20px var(--disp);font-style:normal}
+.bone small{display:block;font-size:12px;color:var(--km)}
+.bone b{display:block;font-size:15.5px}
+.bone span{font-size:13px;color:var(--km)}
+.pick{display:flex;align-items:center;gap:12px;margin-top:18px;padding:12px 14px;border:1px solid #2a2a2a;border-radius:8px;background:#171717}
+.pick>div{flex:1}
+.pick b{display:block;font-size:15.5px}
+.pick span{font-size:13px;color:var(--km)}
+.pick button{font-weight:700;color:#ff6a72;font-size:14px;min-height:36px}
 .srow.on b{color:#ff6a72}
 .bavs{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
 .bav{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--km);font-weight:600;flex:0 0 66px}
@@ -691,7 +706,7 @@ textarea.in{padding:10px;min-height:90px;width:100%}
   <div class="stage">
     <div class="note">
       <h2>O cliente marca sozinho</h2>
-      <p>Escolhe o barbeiro, o serviço e um horário que está livre de verdade. Sem ligação e sem mensagem no WhatsApp da barbearia.</p>
+      <p>No início vê o que já tem marcado, remarca ou cancela. Para marcar, um passo por tela: primeiro o serviço, depois o dia e o horário livre de verdade. Sem ligação e sem mensagem no WhatsApp da barbearia.</p>
       <ul>
         <li>Repetir o último corte com um toque</li>
         <li>Cartão fidelidade sem papel: 10 cortes, o próximo é por conta da casa</li>
@@ -942,42 +957,49 @@ function cobInfo(s,d){if(!cobreSv(ME,s))return{cob:false};const pl=plano(ME.plan
  return{cob:true};}
 let PS=null;function personas(){if(PS)return PS;PS={lucas:CLI[0],sem:CLI.find(c=>c.id>1&&c.ativo&&!c.plano&&!c.faltoso&&!CS[c.id].prox&&f60(c)<2&&CS[c.id].n>2),venc:CLI.find(c=>c.ativo&&c.plano&&c.vence<HOJE),falt:CLI.find(c=>c.faltoso)};return PS;}
 function regrasOn(){const o=[];if(REG.soClube)o.push('Só assinante marca pelo app');if(REG.umPorVez)o.push('Um horário por vez');o.push(REG.janela==='semana'?'Agenda só desta semana':'Agenda aberta por '+REG.janela+' dias');if(REG.antec)o.push('Antecedência mínima de '+antTxt());o.push(cancTxt());if(REG.faltas)o.push(REG.faltas+' faltas em 60 dias bloqueiam o app');if(REG.intervalo)o.push(REG.intervalo+' dias entre atendimentos do clube');if(REG.cota==='bloqueia')o.push('Passou da cota do clube, não marca');if(!REG.escolheBarb)o.push('A casa escolhe o barbeiro');return o;}
-function livres(d,bid,n){const out=[];const bs=bid?[bid]:BARB.map(b=>b.id);
+/* barbeiros que atendem pelo app: hoje só o Bruno. Para liberar outro, inclua o id aqui (ex.: [1,2]) */
+const APPB=[1];const BAPP=()=>BARB.filter(b=>APPB.includes(b.id));function bFix(b){const l=BAPP();return l.length===1?l[0].id:l.some(x=>x.id===b)?b:0;}
+function livres(d,bid,n){const out=[];const bs=bid?[bid]:BAPP().map(b=>b.id);
  for(let s=0;s<24;s++){if(minAte(d,s)<REG.antec)continue;for(const b of bs)if(livreEm(d,b,s,n)){out.push({s,b});break;}}return out;}
 function fimAg(){return REG.janela==='semana'?addD(HOJE,6-dow(HOJE)):addD(HOJE,Number(REG.janela)-1);}
 function diasAg(){const o=[],f=fimAg();for(let d=HOJE;d<=f;d=addD(d,1))if(dow(d))o.push(d);return o;}
 function rCli(){const app=$('#app');let h='';const pl=ME.plano?plano(ME.plano):null;const st=CS[ME.id];
- const head=(back)=>`<div class="ah">${back?`<button class="back" data-act="cliTela" data-t="home" aria-label="Voltar">${ic('voltar')}</button>`:`<b>JM<small>Barbearia Centro</small></b>`}<span class="av">${esc(ME.nome[0])}</span></div>`;
- if(CL.t==='home'){const p=proxMe();const ult=AG.filter(a=>a.cli===ME.id&&a.st==='concluido').pop();const u=usoMes(ME);const sv0=ult?svc(ult.sv):svc(ME.sv);
+ const head=(back)=>`<div class="ah">${back?`<button class="back" data-act="cliTela" data-t="${back===1?'home':back}" aria-label="Voltar">${ic('voltar')}</button>`:`<b>JM<small>Barbearia Centro</small></b>`}<span class="av">${esc(ME.nome[0])}</span></div>`;
+ const INC='Incluso no plano';const steps=n=>`<div class="steps"><i class="on"></i><i class="${n>1?'on':''}"></i><span>Passo ${n} de 2 · ${n===1?'Serviço':'Dia e horário'}</span></div>`;
+ const remBox=()=>{const o=CL.rem?agById(CL.rem):null;return o?`<p class="rnote">${ic('calendario')}Remarcando ${dbr(o.d).toLowerCase()} às ${tm(o.s)}. O horário antigo é liberado quando você confirmar o novo.</p>`:'';};
+ const ba=BAPP();if(ba.length===1||!REG.escolheBarb)CL.b=ba.length===1?ba[0].id:0;else if(CL.b&&!ba.some(b=>b.id===CL.b))CL.b=0;
+ const barbBox=()=>ba.length===1?`<div class="bone"><i>${esc(ba[0].ap[0])}</i><div><small>Seu barbeiro</small><b>${esc(ba[0].nome)}</b><span>${esc(ba[0].esp)}</span></div></div>`
+  :REG.escolheBarb?`<div class="h2a"><h2>Com quem</h2></div><div class="bavs"><button class="bav${CL.b===0?' on':''}" data-act="cliB" data-b="0"><i>${ic('mais')}</i>Primeiro livre</button>${ba.map(b=>`<button class="bav${CL.b===b.id?' on':''}" data-act="cliB" data-b="${b.id}"><i>${b.ap[0]}</i>${esc(b.ap)}</button>`).join('')}</div>`
+  :`<p class="rnote">${ic('cadeira')}A JM distribui os clientes entre as cadeiras. Você fica com o primeiro barbeiro livre.</p>`;
+ if(CL.t==='home'){const p=proxMe();const prox=AG.filter(a=>a.cli===ME.id&&['agendado','confirmado'].includes(a.st)&&a.d>=HOJE&&(!p||a.id!==p.id)).sort((x,y)=>(x.d+pad(x.s)).localeCompare(y.d+pad(y.s)));const ult=AG.filter(a=>a.cli===ME.id&&a.st==='concluido').pop();const u=usoMes(ME);const sv0=ult?svc(ult.sv):svc(ME.sv);
   h=head()+`<h1>Fala, ${esc(ME.nome.split(' ')[0])}</h1><p class="am">${pl?(ME.vence<HOJE?esc(pl.nome)+' · venceu em '+br(ME.vence):esc(pl.nome)+' · renova em '+plural(dif(HOJE,ME.vence),'dia','dias')):'Sem clube'}</p>
   ${p?`<div class="tkt"><small>Seu próximo horário</small><div class="when">${dbr(p.d)} · ${tm(p.s)}</div><div class="what">${esc(svc(p.sv).nome)} com ${esc(barb(p.b).ap)}</div>
-   <div class="cut"></div><div class="tk-r"><span>${p.st==='confirmado'?'Confirmado':'Aguardando confirmação'}<br>${cancTxt()}</span><span><button data-act="cliRemarca">Remarcar</button> · <button data-act="cliCancela" data-id="${p.id}">Cancelar</button></span></div></div>`
+   <div class="cut"></div><div class="tk-r"><span>${p.st==='confirmado'?'Confirmado':'Aguardando confirmação'}<br>${cancTxt()}</span><span><button data-act="cliRemarca">Remarcar</button> · <button data-act="cliCancela" data-id="${p.id}">Cancelar</button></span></div></div>
+   ${prox.map(a=>`<div class="srow"><div><b>${dbr(a.d)} · ${tm(a.s)}</b><span>${esc(svc(a.sv).nome)} com ${esc(barb(a.b).ap)}</span></div><em>${a.st==='confirmado'?'Confirmado':'Aguardando'}</em></div>`).join('')}`
    :`<div class="tkt"><small>Nenhum horário marcado</small><div class="when">Bora marcar?</div><div class="cut"></div><button class="b" style="width:100%" data-act="cliTela" data-t="agendar">Marcar horário</button></div>`}
-  <div class="again"><div><span>Repetir o último</span><b>${esc(sv0.nome)} com ${esc(barb(ult?ult.b:ME.pref).ap)}</b></div><button class="b s" data-act="cliRepete">Marcar</button></div>
+  ${p&&REG.umPorVez?'':`<div class="again"><div><span>Repetir o último</span><b>${esc(sv0.nome)} com ${esc(barb(bFix(ult?ult.b:ME.pref)||ba[0].id).ap)}</b></div><button class="b s" data-act="cliRepete">Marcar</button></div>`}
   ${pl&&ME.vence>=HOJE?`<div class="h2a"><h2>Seu clube</h2><span>${u} de ${pl.qtd} usados</span></div><div class="meter"><i style="width:${Math.min(100,u/pl.qtd*100)}%"></i></div><p class="use">Restam ${Math.max(0,pl.qtd-u)} neste mês. Produtos com 10% de desconto.</p>`:''}
-  <div class="h2a"><h2>Cartão fidelidade</h2><span>${st.n%10} de 10</span></div>${stamps(st.n%10)}
-  <div class="h2a"><h2>Serviços</h2><span>${SV.filter(s=>s.on).length} opções</span></div>
-  ${SV.filter(s=>s.on).map(s=>{const cb=cobreSv(ME,s);return`<button class="srow" data-act="cliSv" data-id="${s.id}"><div class="sx"><span class="ib">${ic(svIc(s))}</span><div><b>${esc(s.nome)}</b><span>${s.dur} min</span></div></div><em class="${cb?'cl':''}">${cb?'No clube':R(s.p)}</em></button>`;}).join('')}`;}
- else if(CL.t==='agendar'&&bloqueio()){h=head(1)+`<h1>Marcar horário</h1>`+blkCard(bloqueio());}
- else if(CL.t==='agendar'){if(!REG.escolheBarb)CL.b=0;const s=svc(CL.sv);const n=nsl(CL.sv);const dias=diasAg();if(CL.dia&&!dias.includes(CL.dia))CL.dia=null;if(!CL.dia)CL.dia=dias.find(d=>livres(d,CL.b,n).length)||dias[0];
-  const vis=dias.slice(CL.sem*7,CL.sem*7+7);const lv=livres(CL.dia,CL.b,n);const ci=cobInfo(s,CL.dia);const cb=ci.cob;
-  const extra=sum(CL.add,id=>svc(id).p);const total=(cb?0:s.p)+extra;
-  h=head(1)+`<h1>Marcar horário</h1>
-  ${REG.escolheBarb?`<div class="h2a"><h2>Com quem</h2></div><div class="bavs"><button class="bav${CL.b===0?' on':''}" data-act="cliB" data-b="0"><i>${ic('mais')}</i>Primeiro livre</button>${BARB.map(b=>`<button class="bav${CL.b===b.id?' on':''}" data-act="cliB" data-b="${b.id}"><i>${b.ap[0]}</i>${esc(b.ap)}</button>`).join('')}</div>`:`<p class="rnote">${ic('cadeira')}A JM distribui os clientes entre as cadeiras. Você fica com o primeiro barbeiro livre.</p>`}
-  <div class="h2a"><h2>Serviço</h2></div>${SV.filter(x=>x.on&&x.cat!=='extra').map(x=>{const c=cobreSv(ME,x);return`<button class="srow${x.id===CL.sv?' on':''}" data-act="cliPick" data-id="${x.id}"><div class="sx"><span class="ib">${ic(svIc(x))}</span><div><b>${esc(x.nome)}</b><span>${x.dur} min</span></div></div><em class="${c?'cl':''}">${c?'No clube':R(x.p)}</em></button>`;}).join('')}
-  <div class="h2a"><h2>Adicionar</h2></div><div class="adds">${[5,7].map(id=>`<button class="add${CL.add.includes(id)?' on':''}" data-act="cliAdd" data-id="${id}">${esc(svc(id).nome)} +${R0(svc(id).p)}</button>`).join('')}</div>
+  <div class="h2a"><h2>Cartão fidelidade</h2><span>${st.n%10} de 10</span></div>${stamps(st.n%10)}`;}
+ else if((CL.t==='agendar'||CL.t==='horario')&&bloqueio()){h=head(1)+`<h1>Marcar horário</h1>`+blkCard(bloqueio());}
+ else if(CL.t==='agendar'){
+  h=head(1)+`<h1>${CL.rem?'Remarcar':'Marcar'} horário</h1>${steps(1)}${remBox()}${barbBox()}
+  <div class="h2a"><h2>Qual serviço?</h2></div>${SV.filter(x=>x.on&&x.cat!=='extra').map(x=>{const c=cobreSv(ME,x);return`<button class="srow${x.id===CL.sv?' on':''}" data-act="cliPick" data-id="${x.id}"><div class="sx"><span class="ib">${ic(svIc(x))}</span><div><b>${esc(x.nome)}</b><span>${x.dur} min</span></div></div><em class="${c?'inc':''}">${c?INC:R(x.p)}</em></button>`;}).join('')}`;}
+ else if(CL.t==='horario'){const s=svc(CL.sv);const n=nsl(CL.sv);const dias=diasAg();if(CL.dia&&!dias.includes(CL.dia))CL.dia=null;if(!CL.dia)CL.dia=dias.find(d=>livres(d,CL.b,n).length)||dias[0];
+  const vis=dias.slice(CL.sem*7,CL.sem*7+7);const lv=livres(CL.dia,CL.b,n);const ci=cobInfo(s,CL.dia);const cb=ci.cob;const total=cb?0:s.p;
+  h=head('agendar')+`<h1>Escolha o horário</h1>${steps(2)}${remBox()}
+  <div class="pick"><span class="ib">${ic(svIc(s))}</span><div><b>${esc(s.nome)}</b><span>${s.dur} min${CL.b?' · com '+esc(barb(CL.b).ap):' · primeiro livre'}</span></div><button data-act="cliTela" data-t="agendar">Trocar</button></div>
   <div class="h2a"><h2>Dia</h2><div class="wk"><button data-act="cliSem" data-d="-1" ${CL.sem?'':'disabled'} aria-label="Semana anterior">‹</button><button data-act="cliSem" data-d="1" ${(CL.sem+1)*7<dias.length?'':'disabled'} aria-label="Próxima semana">›</button></div></div>
   <div class="days">${vis.map(d=>`<button class="day${d===CL.dia?' on':''}" data-act="cliDia" data-d="${d}"><small>${DS[dow(d)]}</small><b>${d.slice(8)}</b></button>`).join('')}</div><p class="rnote">${ic('calendario')}Agenda aberta até ${dbr(fimAg()).toLowerCase()}${REG.antec?', com '+antTxt()+' de antecedência':''}.</p>
   <div class="h2a"><h2>Horário</h2><span>${lv.length} livres</span></div>
   ${lv.length?`<div class="slots">${lv.map(x=>`<button class="slot${CL.hora&&CL.hora.s===x.s?' on':''}" data-act="cliHora" data-s="${x.s}" data-b="${x.b}">${tm(x.s)}</button>`).join('')}</div>`
    :`<div class="wait">Dia lotado${CL.b?' com o '+esc(barb(CL.b).ap):''}.<br>Entre na lista de espera e avisamos se vagar.<br><button class="b s" data-act="cliEspera">Entrar na lista de espera</button></div>`}
-  ${ci.nota||ci.bloq?`<p class="rnote">${ic(ci.bloq?'cadeado':'coroa')}${ci.bloq||ci.nota}</p>`:''}<div class="afoot"><div class="sum"><span>${esc(s.nome)}${CL.add.length?' + '+CL.add.length+' extra':''}${CL.hora?' · '+esc(barb(CL.hora.b).ap):''}</span><b>${total?R(total):'No clube'}</b></div>
+  ${ci.nota||ci.bloq?`<p class="rnote">${ic(ci.bloq?'cadeado':'coroa')}${ci.bloq||ci.nota}</p>`:''}<div class="afoot"><div class="sum"><span>${esc(s.nome)}${CL.hora?' · '+esc(barb(CL.hora.b).ap):''}</span><b class="${total?'':'inc'}">${total?R(total):INC}</b></div>
    <button class="b" data-act="cliConf" ${CL.hora&&!ci.bloq?'':'disabled'}>${CL.hora?'Confirmar '+DS[dow(CL.dia)]+' '+br(CL.dia)+' às '+tm(CL.hora.s):'Escolha um horário'}</button></div>`;}
  else if(CL.t==='ok'){const k=CL.conf;
   h=`<svg class="okc" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#d1121e"/><path d="M25 43l11 11 23-25" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h1 style="text-align:center">Tá marcado</h1><p class="am" style="text-align:center">Te esperamos na JM Barbearia Centro.</p>
   <div class="tkt"><small>${k.rem?'Horário remarcado':'Novo horário'}</small><div class="when">${dbr(k.d)} · ${tm(k.s)}</div><div class="what">${esc(k.nome)} com ${esc(barb(k.b).ap)}</div><div class="cut"></div>
-   <div class="tk-r"><span>Total</span><b style="color:#141414">${k.total?R(k.total):'No clube'}</b></div></div>
+   <div class="tk-r"><span>Total</span><b style="color:${k.total?'#141414':'var(--red)'}">${k.total?R(k.total):'Incluso no plano'}</b></div></div>
   <p class="use" style="text-align:center;margin-top:16px">Lembrete pelo WhatsApp 2 horas antes.</p>
   <button class="b o" style="width:100%;margin-top:16px" data-act="cliIcs">Adicionar à agenda do celular</button>
   <button class="b" style="width:100%;margin-top:10px" data-act="cliTela" data-t="home">Voltar ao início</button>`;}
@@ -989,9 +1011,9 @@ function rCli(){const app=$('#app');let h='';const pl=ME.plano?plano(ME.plano):n
  else if(CL.t==='hist'){const l=AG.filter(a=>a.cli===ME.id&&a.d<=HOJE&&['concluido','faltou','cancelado'].includes(a.st)).reverse().slice(0,8);
   h=head()+`<h1>Seus cortes</h1><p class="am">${plural(st.n,'atendimento','atendimentos')} na JM desde ${br(ME.desde)}/${ME.desde.slice(2,4)}</p>
   <div class="h2a"><h2>Cartão fidelidade</h2><span>faltam ${10-st.n%10}</span></div>${stamps(st.n%10)}
-  <div class="h2a"><h2>Últimas visitas</h2></div>${l.map(a=>{const v=VD.find(x=>x.ag===a.id);return`<div class="srow"><div><b>${esc(svc(a.sv).nome)}</b><span>${dbr(a.d)} · ${esc(barb(a.b).ap)}</span></div><em>${a.st==='concluido'?(v&&tot(v)?R(tot(v)):'No clube'):ST[a.st][0]}</em></div>`;}).join('')||'<p class="empty">Nenhuma visita ainda.</p>'}`;}
+  <div class="h2a"><h2>Últimas visitas</h2></div>${l.map(a=>{const v=VD.find(x=>x.ag===a.id);return`<div class="srow"><div><b>${esc(svc(a.sv).nome)}</b><span>${dbr(a.d)} · ${esc(barb(a.b).ap)}</span></div><em>${a.st==='concluido'?(v&&tot(v)?R(tot(v)):'Incluso no plano'):ST[a.st][0]}</em></div>`;}).join('')||'<p class="empty">Nenhuma visita ainda.</p>'}`;}
  app.innerHTML=h;rJump();
- $('#tbar').innerHTML=[['home','Início'],['agendar','Agendar'],['clube','Clube'],['hist','Histórico']].map(([k,l])=>`<button class="${CL.t===k||(CL.t==='ok'&&k==='home')?'on':''}" data-act="cliTela" data-t="${k}">${ic({home:'inicio',agendar:'calendario',clube:'coroa',hist:'historico'}[k])}${l}</button>`).join('');}
+ $('#tbar').innerHTML=[['home','Início'],['agendar','Agendar'],['clube','Clube'],['hist','Histórico']].map(([k,l])=>`<button class="${CL.t===k||(CL.t==='ok'&&k==='home')||(CL.t==='horario'&&k==='agendar')?'on':''}" data-act="cliTela" data-t="${k}">${ic({home:'inicio',agendar:'calendario',clube:'coroa',hist:'historico'}[k])}${l}</button>`).join('');}
 function rJump(){const P=personas();const ps=[['lucas','Clube em dia e já tem horário'],['sem','Sem clube'],['venc','Clube vencido'],['falt','Faltou 3 vezes em 60 dias']].filter(([k])=>P[k]);
  $('#jump').innerHTML=`<h3>Testar como</h3>${ps.map(([k,l])=>`<button class="pers${ME===P[k]?' on':''}" data-act="cliComo" data-id="${P[k].id}"><span class="av">${esc(P[k].nome[0])}</span><span><b>${esc(P[k].nome)}</b>${l}</span></button>`).join('')}
  <h3 style="margin-top:18px">Atalhos</h3>${[['home','inicio','Início do cliente'],['agendar','calendario','Marcar horário'],['clube','coroa','Clube de assinatura'],['hist','historico','Histórico e fidelidade']].map(([t,i,l])=>`<button class="b g" data-act="cliTela" data-t="${t}">${ic(i)}${l}</button>`).join('')}<button class="b g" data-act="cliLotado">${ic('relogio')}Dia lotado e lista de espera</button>
@@ -1265,26 +1287,26 @@ function refresh(){if($('#v-admin').classList.contains('on'))rAdm();if($('#v-bar
 const curCom=()=>COM.find(x=>x.id===AD.com);
 const ACT={
  fechaDw,
- cliTela(el){CL.t=el.dataset.t;CL.rem=null;if(CL.t==='agendar'&&!CL.sv)CL.sv=ME.sv;if(el.dataset.t==='agendar'&&el.closest('.jump')){CL.dia=null;CL.hora=null;CL.sem=0;}rCli();$('#app').scrollTop=0;},
- cliSv(el){Object.assign(CL,{rem:null,t:'agendar',sv:Number(el.dataset.id),add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
- cliRepete(){const u=AG.filter(a=>a.cli===ME.id&&a.st==='concluido').pop();Object.assign(CL,{rem:null,t:'agendar',sv:u?u.sv:ME.sv,b:u?u.b:ME.pref,add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
- cliRemarca(){const p=proxMe();Object.assign(CL,{rem:p.id,t:'agendar',sv:p.sv,b:p.b,add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
+ cliTela(el){CL.t=el.dataset.t;if(!(el.closest('.pick,.back')&&CL.t!=='home'))CL.rem=null;if(CL.t==='agendar'&&!CL.sv)CL.sv=ME.sv;if(el.dataset.t==='agendar'&&!el.closest('.pick')){CL.dia=null;CL.hora=null;CL.sem=0;}rCli();$('#app').scrollTop=0;},
+ cliSv(el){Object.assign(CL,{rem:null,t:'horario',sv:Number(el.dataset.id),add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
+ cliRepete(){const u=AG.filter(a=>a.cli===ME.id&&a.st==='concluido').pop();Object.assign(CL,{rem:null,t:'horario',sv:u?u.sv:ME.sv,b:bFix(u?u.b:ME.pref),add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
+ cliRemarca(){const p=proxMe();Object.assign(CL,{rem:p.id,t:'agendar',sv:p.sv,b:bFix(p.b),add:[],dia:null,hora:null,sem:0});rCli();$('#app').scrollTop=0;},
  cliCancela(el){const a=agById(Number(el.dataset.id));if(!podeCanc(a))return toast('Fora do prazo de cancelamento. Fale com a recepção.',1);a.st='cancelado';ocupa(a,0);stats();rCli();toast('Horário cancelado.');},
  cliB(el){CL.b=Number(el.dataset.b);CL.hora=null;rCli();},
- cliPick(el){CL.sv=Number(el.dataset.id);CL.hora=null;rCli();},
+ cliPick(el){CL.sv=Number(el.dataset.id);CL.hora=null;CL.t='horario';rCli();$('#app').scrollTop=0;},
  cliAdd(el){const id=Number(el.dataset.id);CL.add=CL.add.includes(id)?CL.add.filter(x=>x!==id):[...CL.add,id];rCli();},
  cliSem(el){CL.sem=Math.max(0,Math.min(3,CL.sem+Number(el.dataset.d)));CL.dia=diasAg()[CL.sem*7];CL.hora=null;rCli();},
  cliDia(el){CL.dia=el.dataset.d;CL.hora=null;rCli();},
  cliHora(el){CL.hora={s:Number(el.dataset.s),b:Number(el.dataset.b)};rCli();},
  cliLotado(){const d=diasAg()[0];for(const b of BARB){const o=occ(d,b.id);for(let s=0;s<24;s++)if(!o[s]&&livreEm(d,b.id,s,1)&&(d>HOJE||480+s*30>=AGORA+60)){const a=novoAg(d,b.id,s,1,CLI[btw(20,250)].id,'confirmado');}}
-  stats();Object.assign(CL,{t:'agendar',dia:d,hora:null,sem:0,b:1,rem:proxMe()?proxMe().id:null});rCli();toast('Hoje ficou lotado para mostrar a lista de espera.');},
+  stats();Object.assign(CL,{t:'horario',dia:d,hora:null,sem:0,b:1,rem:proxMe()?proxMe().id:null});rCli();toast('Hoje ficou lotado para mostrar a lista de espera.');},
  cliEspera(){toast('Você está na lista de espera. Avisamos se vagar.');},
  cliConf(){const s=svc(CL.sv);const ci=cobInfo(s,CL.dia);if(ci.bloq)return toast(ci.bloq,1);const old=CL.rem?agById(CL.rem):null;if(!livreEm(CL.dia,CL.hora.b,CL.hora.s,nsl(CL.sv)))return toast('Esse horário acabou de ser ocupado.',1);
   if(old){old.st='cancelado';ocupa(old,0);}const a=novoAg(CL.dia,CL.hora.b,CL.hora.s,CL.sv,ME.id,'agendado');stats();
   CL.conf={d:a.d,s:a.s,b:a.b,nome:s.nome+(CL.add.length?' + '+CL.add.map(i=>svc(i).nome.toLowerCase()).join(' + '):''),total:(ci.cob?0:s.p)+sum(CL.add,i=>svc(i).p),rem:!!old};CL.rem=null;
   Object.assign(CL,{t:'ok',add:[],hora:null,dia:null});rCli();$('#app').scrollTop=0;toast(old?'Horário remarcado.':'Horário marcado.');},
  cliIcs(){toast('No celular, o horário entra na agenda com lembrete.');},
- cliComo(el){ME=cliente(Number(el.dataset.id));Object.assign(CL,{t:'home',b:ME.pref,sv:ME.sv,add:[],dia:null,hora:null,sem:0,rem:null});rCli();$('#app').scrollTop=0;},
+ cliComo(el){ME=cliente(Number(el.dataset.id));Object.assign(CL,{t:'home',b:bFix(ME.pref),sv:ME.sv,add:[],dia:null,hora:null,sem:0,rem:null});rCli();$('#app').scrollTop=0;},
  cliRecep(){toast('No sistema, isso abre a conversa com a recepção.');},
  cliPlano(el){const p=plano(Number(el.dataset.id));ME.plano=p.id;ME.vence=addD(HOJE,30);VD.push({id:nid++,d:HOJE,h:hm(AGORA),cli:ME.id,b:null,itens:[{t:'c',ref:p.id,nome:p.nome+' · mensalidade',q:1,v:p.p}],desc:0,gor:0,op:'Recepção',pags:[{f:'pix',v:p.p}]});stats();rCli();toast('Assinatura feita: '+p.nome+'. Agenda liberada.');},
  bbB(el){BB.b=Number(el.dataset.b);rBarb();},
