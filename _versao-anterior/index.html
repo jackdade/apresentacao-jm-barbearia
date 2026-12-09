@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArquiDecor | Planejados, móveis e decorações em Xaxim/SC</title>
+  <meta name="description" content="Móveis planejados desenhados milímetro a milímetro: cozinhas, closets, dormitórios, salas, banheiros e home office. Projeto 3D, fábrica própria e montagem em Xaxim e região.">
+  <meta name="theme-color" content="#141414">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ArquiDecor | Sofisticação sob medida">
+  <meta property="og:description" content="Planejados, móveis e decorações. Projeto 3D, produção e montagem em Xaxim/SC.">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..800&family=IBM+Plex+Mono:wght@400;500&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<!--
+  PROTÓTIPO. Todos os números, nomes, depoimentos, endereço e telefone desta página
+  são FICTÍCIOS (lista em DADOS-FICTICIOS.md). Substituir antes de publicar.
+  Fotos: Unsplash (provisórias).
+-->
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Emblema redesenhado a partir do logo oficial (img/logo-arquidecor.png). Trocar pelo vetor oficial quando houver. -->
+    <symbol id="emblem" viewBox="0 0 64 64">
+      <rect x="1" y="1" width="62" height="62" rx="3" fill="#CD6C25"/>
+      <g fill="#852318">
+        <path id="em-fan" d="M30.5 30.5 7 22.5C4.5 15 4.6 8.5 6.6 6.6 8.5 4.6 15 4.5 22.5 7Z"/>
+        <use href="#em-fan" transform="rotate(90 32 32)"/>
+        <use href="#em-fan" transform="rotate(180 32 32)"/>
+        <use href="#em-fan" transform="rotate(270 32 32)"/>
+      </g>
+      <path d="M5 5 59 59M59 5 5 59" stroke="#F6F4F0" stroke-width="1.1"/>
+      <g fill="#F6F4F0"><circle cx="32" cy="11" r="4.6"/><circle cx="53" cy="32" r="4.6"/><circle cx="32" cy="53" r="4.6"/><circle cx="11" cy="32" r="4.6"/><circle cx="32" cy="32" r="3.2"/></g>
+    </symbol>
+  </svg>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" data-header>
+    <a href="#inicio" class="logo" aria-label="ArquiDecor, início">
+      <svg class="logo__mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem"/></svg>
+      <span class="logo__name">ArquiDecor</span>
+      <span class="logo__sub">Planejados, Móveis e Decorações</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#ambientes"><i>01</i>Ambientes</a>
+      <a href="#prazo"><i>02</i>Como funciona</a>
+      <a href="#cuidado"><i>03</i>Pós-entrega</a>
+      <a href="#loja"><i>04</i>Loja</a>
+    </nav>
+    <a class="btn btn--sm btn--line" href="#contato">Orçamento</a>
+    <a class="btn btn--sm" href="#" data-wa="Olá! Vi o site da ArquiDecor e quero conversar sobre um projeto.">WhatsApp <span aria-hidden="true">↗</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" data-menu-btn><span class="sr">Abrir menu</span><i></i><i></i></button>
+  </header>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Menu móvel">
+      <a href="#ambientes"><i>01</i>Ambientes</a>
+      <a href="#prazo"><i>02</i>Como funciona</a>
+      <a href="#cuidado"><i>03</i>Pós-entrega</a>
+      <a href="#loja"><i>04</i>Loja</a>
+      <a href="#contato"><i>05</i>Orçamento</a>
+    </nav>
+  </div>
+
+  <main id="conteudo">
+
+    <!-- ============ HERO: a tela inteira vai do desenho técnico à foto real ============ -->
+    <section class="hero" id="inicio" data-hero>
+      <div class="hero__board" data-board aria-roledescription="carrossel" aria-label="Projetos: do desenho ao ambiente real">
+        <div class="xhair" aria-hidden="true" data-xhair><i></i><i></i><span data-xhair-out>X 0 · Y 0 mm</span></div>
+        <ol class="board__nav" aria-label="Escolher projeto">
+          <li><button type="button" data-goto="0" class="is-active"><i></i><span>01 Home office</span></button></li>
+          <li><button type="button" data-goto="1"><i></i><span>02 Sala</span></button></li>
+          <li><button type="button" data-goto="2"><i></i><span>03 Cozinha</span></button></li>
+          <li><button type="button" data-goto="3"><i></i><span>04 Closet</span></button></li>
+        </ol>
+
+        <!-- PROJETO 01 · HOME OFFICE -->
+        <figure class="project is-current" data-project>
+          <div class="hero__photo"><img src="https://images.unsplash.com/photo-1772475385529-92037713a057?auto=format&fit=crop&w=1400&q=82" alt="Home office planejado com nichos em madeira iluminados e bancada suspensa" fetchpriority="high"></div>
+          <svg class="drawing" viewBox="0 0 600 900" aria-hidden="true">
+            <g class="dw dw--main">
+              <path d="M60 80H540V600H60Z"/><path d="M220 80V600"/><path d="M380 80V600"/>
+              <path d="M60 210H540"/><path d="M60 340H540"/><path d="M60 470H540"/>
+              <path d="M60 600H540V640H60Z"/><path d="M220 600V640"/><path d="M380 600V640"/>
+              <path d="M120 620H160"/><path d="M280 620H320"/><path d="M440 620H480"/>
+              <path d="M30 655H570V690H30Z"/><path d="M30 690V880H180V690"/><path d="M0 880H600"/>
+            </g>
+            <g class="dw dw--led">
+              <path d="M70 92H210"/><path d="M230 92H370"/><path d="M390 92H530"/>
+              <path d="M70 222H210"/><path d="M230 222H370"/><path d="M390 222H530"/>
+              <path d="M70 352H210"/><path d="M230 352H370"/><path d="M390 352H530"/>
+            </g>
+            <g class="dw dw--dim">
+              <path d="M60 44H540"/><path d="M60 32V56"/><path d="M540 32V56"/>
+              <path d="M22 80V600"/><path d="M10 80H34"/><path d="M10 600H34"/>
+              <path d="M586 655V880"/><path d="M574 655H598"/><path d="M574 880H598"/>
+            </g>
+            <g class="dw-txt">
+              <text x="300" y="34" text-anchor="middle">2.840</text>
+              <text x="14" y="340" text-anchor="middle" transform="rotate(-90 14 340)">2.600</text>
+              <text x="560" y="772" text-anchor="middle" transform="rotate(-90 560 772)">750</text>
+            </g>
+          </svg>
+          <figcaption class="notes">
+            <span class="note" style="--x:38%;--y:30%">Nicho em freijó<br><b>LED 3000K embutido</b></span>
+            <span class="note" style="--x:30%;--y:74%">Bancada suspensa<br><b>Nogueira · 40 mm</b></span>
+            <span class="note note--r" style="--x:88%;--y:44%">Painel lateral<br><b>Laca off-white fosca</b></span>
+            <span class="board__label">Fig. 01 — Home office · Xaxim</span>
+          </figcaption>
+        </figure>
+
+        <!-- PROJETO 02 · SALA -->
+        <figure class="project" data-project>
+          <div class="hero__photo"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1400&q=82" alt="Sala com lareira em mármore e estantes planejadas nas laterais" loading="lazy"></div>
+          <svg class="drawing" viewBox="0 0 600 900" aria-hidden="true">
+            <g class="dw dw--main">
+              <path d="M40 110H560V800H40Z"/>
+              <path d="M180 110V800"/><path d="M420 110V800"/>
+              <path d="M40 240H180"/><path d="M40 370H180"/><path d="M40 500H180"/>
+              <path d="M420 240H560"/><path d="M420 370H560"/><path d="M420 500H560"/>
+              <path d="M40 630H180"/><path d="M420 630H560"/><path d="M110 630V800"/><path d="M490 630V800"/>
+              <path d="M98 715V735"/><path d="M122 715V735"/><path d="M478 715V735"/><path d="M502 715V735"/>
+              <path d="M210 470H390V800"/><path d="M210 470V800"/>
+              <path d="M250 640H350V760H250Z"/>
+              <path d="M230 210H370V400H230Z"/>
+              <path d="M0 840H600"/>
+            </g>
+            <g class="dw dw--led">
+              <path d="M50 124H170"/><path d="M50 254H170"/><path d="M50 384H170"/><path d="M50 514H170"/>
+              <path d="M430 124H550"/><path d="M430 254H550"/><path d="M430 384H550"/><path d="M430 514H550"/>
+            </g>
+            <g class="dw dw--dim">
+              <path d="M40 70H560"/><path d="M40 58V82"/><path d="M560 58V82"/>
+              <path d="M14 110V800"/><path d="M2 110H26"/><path d="M2 800H26"/>
+            </g>
+            <g class="dw-txt">
+              <text x="300" y="60" text-anchor="middle">3.600</text>
+              <text x="8" y="455" text-anchor="middle" transform="rotate(-90 8 455)">2.800</text>
+            </g>
+          </svg>
+          <figcaption class="notes">
+            <span class="note" style="--x:18%;--y:32%">Estantes até o teto<br><b>Laca off-white · LED</b></span>
+            <span class="note note--r" style="--x:62%;--y:62%">Lareira revestida<br><b>Pedra branca polida</b></span>
+            <span class="note" style="--x:76%;--y:80%">Portas inferiores<br><b>Fecho toque</b></span>
+            <span class="board__label">Fig. 02 — Sala de estar · Chapecó</span>
+          </figcaption>
+        </figure>
+
+        <!-- PROJETO 03 · COZINHA -->
+        <figure class="project" data-project>
+          <div class="hero__photo"><img src="https://images.unsplash.com/photo-1666003449012-61951d621555?auto=format&fit=crop&w=1400&q=82" alt="Cozinha planejada em madeira clara com ilha em pedra branca" loading="lazy"></div>
+          <svg class="drawing" viewBox="0 0 600 900" aria-hidden="true">
+            <g class="dw dw--main">
+              <path d="M40 120H560"/><path d="M40 120V720H560V120"/>
+              <path d="M40 120H170V720"/><path d="M60 300H150V380H60Z"/><path d="M60 400H150V480H60Z"/>
+              <path d="M170 140H560"/><path d="M170 140V330H560"/><path d="M300 140V330"/><path d="M430 140V330"/>
+              <path d="M290 235V255"/><path d="M310 235V255"/><path d="M420 235V255"/><path d="M440 235V255"/>
+              <path d="M170 500H560"/><path d="M170 520H560"/>
+              <path d="M170 520V720"/><path d="M300 520V720"/><path d="M430 520V720"/>
+              <path d="M170 585H300"/><path d="M170 650H300"/>
+              <path d="M215 552H255"/><path d="M215 617H255"/><path d="M215 684H255"/>
+              <path d="M345 545H385"/><path d="M475 545H515"/>
+              <path d="M0 760H600"/>
+            </g>
+            <g class="dw dw--led">
+              <path d="M180 340H550"/>
+            </g>
+            <g class="dw dw--dim">
+              <path d="M40 80H560"/><path d="M40 68V92"/><path d="M560 68V92"/>
+              <path d="M580 500V720"/><path d="M568 500H592"/><path d="M568 720H592"/>
+            </g>
+            <g class="dw-txt">
+              <text x="300" y="70" text-anchor="middle">3.200</text>
+              <text x="574" y="610" text-anchor="middle" transform="rotate(-90 574 610)">900</text>
+            </g>
+          </svg>
+          <figcaption class="notes">
+            <span class="note" style="--x:22%;--y:30%">Nicho aberto<br><b>Freijó · LED no tampo</b></span>
+            <span class="note note--r" style="--x:70%;--y:52%">Ilha de 3,20 m<br><b>Tampo em pedra 12 mm</b></span>
+            <span class="note" style="--x:24%;--y:76%">Gavetões<br><b>Corrediça oculta · 40 kg</b></span>
+            <span class="board__label">Fig. 03 — Cozinha · Xanxerê</span>
+          </figcaption>
+        </figure>
+
+        <!-- PROJETO 04 · CLOSET -->
+        <figure class="project" data-project>
+          <div class="hero__photo"><img src="https://images.unsplash.com/photo-1672137233327-37b0c1049e77?auto=format&fit=crop&w=1400&q=82" alt="Closet planejado com portas de correr e módulo aberto iluminado" loading="lazy"></div>
+          <svg class="drawing" viewBox="0 0 600 900" aria-hidden="true">
+            <g class="dw dw--main">
+              <path d="M50 90H550V820H50Z"/>
+              <path d="M200 90V820"/><path d="M400 90V820"/>
+              <path d="M300 90V820"/><path d="M290 430V510"/><path d="M310 430V510"/>
+              <path d="M50 200H200"/><path d="M50 330H200"/><path d="M50 460H200"/>
+              <path d="M50 600H200"/><path d="M50 680H200"/><path d="M50 760H200"/>
+              <path d="M110 640H140"/><path d="M110 720H140"/><path d="M110 790H140"/>
+              <path d="M420 170H530"/><path d="M450 170V230"/><path d="M480 170V250"/><path d="M510 170V220"/>
+              <path d="M400 520H550"/><path d="M400 620H550"/><path d="M400 720H550"/>
+              <path d="M0 860H600"/>
+            </g>
+            <g class="dw dw--led">
+              <path d="M60 104H190"/><path d="M60 214H190"/><path d="M60 344H190"/><path d="M410 104H540"/><path d="M410 534H540"/>
+            </g>
+            <g class="dw dw--dim">
+              <path d="M50 52H550"/><path d="M50 40V64"/><path d="M550 40V64"/>
+              <path d="M22 90V820"/><path d="M10 90H34"/><path d="M10 820H34"/>
+            </g>
+            <g class="dw-txt">
+              <text x="300" y="42" text-anchor="middle">2.500</text>
+              <text x="14" y="455" text-anchor="middle" transform="rotate(-90 14 455)">2.700</text>
+            </g>
+          </svg>
+          <figcaption class="notes">
+            <span class="note" style="--x:40%;--y:40%">Portas de correr<br><b>Laca grafite · trilho silencioso</b></span>
+            <span class="note note--r" style="--x:80%;--y:24%">Cabideiro<br><b>Perfil com LED</b></span>
+            <span class="note" style="--x:16%;--y:76%">Gaveteiro interno<br><b>Divisórias em veludo</b></span>
+            <span class="board__label">Fig. 04 — Closet · Xaxim</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__card">
+        <p class="tag">Móveis planejados · Xaxim e região</p>
+        <h1 class="hero__title">
+          <span class="ln"><span>Sofisticação</span></span>
+          <span class="ln"><span>sob <span class="cota" data-cota>medida<i aria-hidden="true"></i><b aria-hidden="true">± 1 mm</b></span></span></span>
+        </h1>
+        <p class="hero__lead">Do projeto 3D à montagem, com a nossa própria equipe.</p>
+        <div class="hero__actions">
+          <a class="btn" href="#contato">Pedir orçamento <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--ghost" href="#" data-wa="Olá! Vi o site da ArquiDecor e quero conversar sobre um projeto.">WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="status" data-status><b>Resposta em até 1 h</b> em horário comercial</p>
+      </div>
+    </section>
+
+    <!-- ============ NÚMEROS ============ -->
+    <section class="facts" aria-label="ArquiDecor em números">
+      <div class="fact"><span class="tag">Desde</span><strong data-count="2011">2011</strong><p>Marcenaria familiar em Xaxim, hoje com fábrica e showroom.</p></div>
+      <div class="fact"><span class="tag">Ambientes</span><strong><span data-count="1400">1.400</span>+</strong><p>Entregues no oeste catarinense.</p></div>
+      <div class="fact"><span class="tag">Google</span><strong>4,9</strong><p>Média de 238 avaliações de clientes.</p></div>
+      <div class="fact"><span class="tag">Garantia</span><strong><span data-count="5">5</span> anos</strong><p>Em estrutura, ferragens e montagem.</p></div>
+    </section>
+
+    <!-- ============ 02 AMBIENTES (índice) ============ -->
+    <section class="rooms" id="ambientes">
+      <header class="head">
+        <p class="tag">[01] Ambientes</p>
+        <h2>O que a gente planeja</h2>
+        <p class="head__aside">Cada ambiente é desenhado para a sua medida e para o seu jeito de usar.</p>
+      </header>
+      <ul class="index" data-index>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1666003449012-61951d621555?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-01</span>
+            <span class="index__name">Cozinhas</span>
+            <span class="index__desc">Ilhas, torres quentes, despenseiros e armários até o teto.</span>
+            <span class="index__dim">a partir de 1,80 m</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1666003449012-61951d621555?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1649361811423-a55616f7ab11?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-02</span>
+            <span class="index__name">Closets</span>
+            <span class="index__desc">Cabideiros, sapateiras e gavetas com divisória e luz interna.</span>
+            <span class="index__dim">abertos ou com portas</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1649361811423-a55616f7ab11?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1617098900591-3f90928e8c54?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-03</span>
+            <span class="index__name">Dormitórios</span>
+            <span class="index__desc">Guarda-roupas, cabeceiras estofadas e criados sob medida.</span>
+            <span class="index__dim">casal, solteiro e infantil</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1617098900591-3f90928e8c54?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-04</span>
+            <span class="index__name">Salas</span>
+            <span class="index__desc">Painéis ripados, estantes, racks e home theater.</span>
+            <span class="index__dim">estar e jantar</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1564540579594-0930edb6de43?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-05</span>
+            <span class="index__name">Banheiros</span>
+            <span class="index__desc">Gabinetes resistentes à umidade, nichos e espelheiras.</span>
+            <span class="index__dim">MDF ultra resistente</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1564540579594-0930edb6de43?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+        <li class="index__row" data-img="https://images.unsplash.com/photo-1762983870490-63e5ba07105b?auto=format&fit=crop&w=900&q=80">
+          <a href="#contato">
+            <span class="index__code">AMB-06</span>
+            <span class="index__name">Home office</span>
+            <span class="index__desc">Bancadas, prateleiras e passagem de cabos escondida.</span>
+            <span class="index__dim">do canto ao escritório</span>
+            <span class="index__go" aria-hidden="true">↗</span>
+          </a>
+          <img class="index__thumb" src="https://images.unsplash.com/photo-1762983870490-63e5ba07105b?auto=format&fit=crop&w=600&q=70" alt="" loading="lazy">
+        </li>
+      </ul>
+      <div class="float" data-float aria-hidden="true"><img alt="" data-float-img></div>
+    </section>
+
+    <!-- ============ 02 COMO FUNCIONA (cronograma) ============ -->
+    <section class="plan" id="prazo">
+      <header class="head">
+        <p class="tag">[02] Como funciona</p>
+        <h2>Da primeira conversa à chave na mão</h2>
+        <p class="head__aside">Exemplo de uma cozinha completa. O seu prazo vai no contrato.</p>
+      </header>
+      <div class="gantt" data-gantt>
+        <div class="gantt__weeks" aria-hidden="true"><span></span><span>S1</span><span>S2</span><span>S3</span><span>S4</span><span>S5</span><span>S6</span><span>S7</span><span>S8</span></div>
+        <div class="gantt__row"><div class="gantt__label"><b>01</b> Conversa e medição</div><div class="gantt__track"><i style="--s:0;--e:1"></i></div></div>
+        <div class="gantt__row"><div class="gantt__label"><b>02</b> Projeto 3D e aprovação</div><div class="gantt__track"><i class="is-mark" style="--s:1;--e:3"></i></div></div>
+        <div class="gantt__row"><div class="gantt__label"><b>03</b> Produção na fábrica</div><div class="gantt__track"><i style="--s:3;--e:7"></i></div></div>
+        <div class="gantt__row"><div class="gantt__label"><b>04</b> Montagem e limpeza</div><div class="gantt__track"><i class="is-end" style="--s:7;--e:8"></i></div></div>
+      </div>
+      <p class="plan__total"><span class="tag">Total típico</span> <strong>8 semanas</strong></p>
+    </section>
+
+    <!-- ============ 03 DEPOIS DA ENTREGA (garantia e manutenção) ============ -->
+    <section class="care" id="cuidado">
+      <header class="head">
+        <p class="tag">[03] Depois da entrega</p>
+        <h2>A gente não some depois da montagem</h2>
+        <p class="head__aside">Quem faz a manutenção é a mesma equipe que montou.</p>
+      </header>
+      <ol class="care__grid">
+        <li class="care__item"><span>01</span><h3>Garantia de 5 anos</h3><p>Estrutura, ferragens e montagem.</p></li>
+        <li class="care__item"><span>02</span><h3>Revisão sem custo</h3><p>Voltamos em 6 meses para regular portas, gavetas e dobradiças.</p></li>
+        <li class="care__item"><span>03</span><h3>Manutenção</h3><p>Ajustes, troca de peças e reparos, também depois da garantia.</p></li>
+        <li class="care__item"><span>04</span><h3>Guia de cuidados</h3><p>Como limpar e conservar cada acabamento.</p></li>
+      </ol>
+      <a class="btn btn--line care__cta" href="#" data-wa="Olá! Já sou cliente da ArquiDecor e preciso de manutenção no meu planejado.">Já sou cliente: pedir manutenção <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- ============ 05 MATERIAIS (mostruário) ============ -->
+    <section class="mats" id="materiais">
+      <header class="head head--light">
+        <p class="tag">[04] Materiais</p>
+        <h2>O mostruário</h2>
+        <p class="head__aside">Todas as amostras estão na loja para você ver e tocar.</p>
+      </header>
+      <ul class="chips">
+        <li class="chip"><div class="chip__face" style="--bg:url('https://images.unsplash.com/photo-1576092762791-dd9e2220abd1?auto=format&fit=crop&w=500&q=70')"></div><p><b>Nogueira</b><span>Madeira</span></p></li>
+        <li class="chip"><div class="chip__face" style="--bg:url('https://images.unsplash.com/photo-1746343365911-1448e2a9a889?auto=format&fit=crop&w=500&q=70')"></div><p><b>Freijó claro</b><span>Madeira</span></p></li>
+        <li class="chip"><div class="chip__face" style="--bg:url('https://images.unsplash.com/photo-1611600700192-d87eaeed4f81?auto=format&fit=crop&w=500&q=70')"></div><p><b>Carvalho</b><span>Madeira</span></p></li>
+        <li class="chip"><div class="chip__face" style="--bg:#2A2826"></div><p><b>Grafite</b><span>Laca fosca</span></p></li>
+        <li class="chip"><div class="chip__face" style="--bg:#EDE8DE"></div><p><b>Off-white</b><span>Laca fosca</span></p></li>
+        <li class="chip"><div class="chip__face" style="--bg:url('https://images.unsplash.com/photo-1682888818696-906287d759f5?auto=format&fit=crop&w=500&q=70') 30% 70% / 260%"></div><p><b>Pedra branca</b><span>Tampos</span></p></li>
+      </ul>
+    </section>
+
+    <!-- ============ 06 LOJA (decoração) ============ -->
+    <section class="shop" id="loja">
+      <header class="head">
+        <p class="tag">[05] Showroom</p>
+        <h2>Para completar a casa</h2>
+        <p class="head__aside">Sofás, tapetes, quadros e iluminação para combinar com o seu planejado.</p>
+      </header>
+      <div class="shop__grid">
+        <figure class="piece piece--a">
+          <div class="piece__img"><img src="https://images.unsplash.com/photo-1784653548946-e7444b1d12d7?auto=format&fit=crop&w=1400&q=80" alt="Sala com sofás em tecido off-white" loading="lazy"></div>
+          <figcaption><b>Sofás e poltronas</b><span>Bouclé, linho e couro · sob encomenda</span></figcaption>
+        </figure>
+        <figure class="piece piece--b">
+          <div class="piece__img"><img src="https://images.unsplash.com/photo-1634638415860-cef1aafb60c4?auto=format&fit=crop&w=900&q=80" alt="Quadro abstrato acima de aparador" loading="lazy"></div>
+          <figcaption><b>Quadros</b><span>Telas e gravuras emolduradas</span></figcaption>
+        </figure>
+        <figure class="piece piece--c">
+          <div class="piece__img"><img src="https://images.unsplash.com/photo-1697947656193-a87d460b5fb5?auto=format&fit=crop&w=900&q=80" alt="Sala com tapete grande e janela ampla" loading="lazy"></div>
+          <figcaption><b>Tapetes</b><span>Lã, sisal e fibras naturais</span></figcaption>
+        </figure>
+        <figure class="piece piece--d">
+          <div class="piece__img"><img src="https://images.unsplash.com/photo-1770646403987-64cf5c08c870?auto=format&fit=crop&w=1200&q=80" alt="Mesa de jantar em madeira com luz natural" loading="lazy"></div>
+          <figcaption><b>Mesa posta e iluminação</b><span>Louças, pendentes e objetos</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+    <section class="voices" aria-labelledby="voices-title">
+      <header class="head">
+        <p class="tag">[06] Entregas</p>
+        <h2 id="voices-title">Quem já mora em um projeto nosso</h2>
+      </header>
+      <div class="voices__grid">
+        <figure class="voice">
+          <p class="voice__meta"><span>Cozinha</span><span>Xaxim</span></p>
+          <blockquote>“A cozinha ficou exatamente como no 3D. Até a altura da torre foi pensada para mim, que tenho 1,58 m.”</blockquote>
+          <figcaption>Mariana S. <span>★ 5,0</span></figcaption>
+        </figure>
+        <figure class="voice">
+          <p class="voice__meta"><span>Closet e dormitório</span><span>Chapecó</span></p>
+          <blockquote>“Cumpriram o prazo do contrato e a montagem foi impecável. Deixaram tudo limpo no mesmo dia.”</blockquote>
+          <figcaption>Rafael e Bruna T. <span>★ 5,0</span></figcaption>
+        </figure>
+        <figure class="voice">
+          <p class="voice__meta"><span>Casa inteira</span><span>Xanxerê</span></p>
+          <blockquote>“Fizemos os planejados e escolhemos sofá, tapete e quadros na loja. A casa já chegou pronta.”</blockquote>
+          <figcaption>Cláudia M. <span>★ 5,0</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <header class="head">
+        <p class="tag">[07] Dúvidas</p>
+        <h2>Perguntas frequentes</h2>
+      </header>
+      <div class="faq__list">
+        <details><summary><b>01</b>Quanto tempo leva do projeto à montagem?</summary><p>Uma cozinha completa leva em média 8 semanas. Ambientes menores ficam prontos antes. O prazo exato vai no contrato.</p></details>
+        <details><summary><b>02</b>O projeto 3D é cobrado?</summary><p>Não. O projeto 3D é gratuito e você pode pedir ajustes até aprovar.</p></details>
+        <details><summary><b>03</b>Quais cidades vocês atendem?</summary><p>Xaxim, Chapecó, Xanxerê e região oeste de Santa Catarina. Para outras cidades, consulte.</p></details>
+        <details><summary><b>04</b>Como funcionam valores e pagamento?</summary><p>Cada projeto é único, então o valor sai depois da medição e do 3D. As condições de pagamento são combinadas no atendimento.</p></details>
+        <details><summary><b>05</b>Posso comprar só a decoração?</summary><p>Pode. Sofás, tapetes, quadros e objetos estão à venda no showroom.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="contact" id="contato">
+      <div class="contact__intro">
+        <p class="tag">[08] Orçamento</p>
+        <h2>Vamos conversar sobre a sua casa.</h2>
+        <div class="person">
+          <span class="person__avatar" aria-hidden="true">AP</span>
+          <p><b>Ana Paula R.</b> · designer de interiores<br>É ela quem responde e acompanha o seu projeto do 3D à montagem.</p>
+        </div>
+        <dl class="contact__info">
+          <div><dt>Showroom</dt><dd>Rua das Araucárias, 1250 · Centro<br>Xaxim · SC</dd></div>
+          <div><dt>Horário</dt><dd>Seg a sex, 8h às 18h<br>Sábado, 8h às 12h</dd></div>
+          <div><dt>WhatsApp</dt><dd>(49) 9 0000-0000</dd></div>
+          <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/arquidecorxxm/" target="_blank" rel="noopener">@arquidecorxxm</a></dd></div>
+        </dl>
+      </div>
+      <!-- Orçamento simples: sem valores no site. Vira uma mensagem pronta no WhatsApp. -->
+      <form class="form sim" id="orcamento" data-form novalidate>
+        <p class="sim__step">O que você quer planejar?</p>
+        <fieldset class="field field--chips">
+          <legend class="sr">Ambiente</legend>
+          <label><input type="radio" name="ambiente" value="Cozinha" checked><span>Cozinha</span></label>
+          <label><input type="radio" name="ambiente" value="Closet"><span>Closet</span></label>
+          <label><input type="radio" name="ambiente" value="Dormitório"><span>Dormitório</span></label>
+          <label><input type="radio" name="ambiente" value="Sala"><span>Sala</span></label>
+          <label><input type="radio" name="ambiente" value="Banheiro"><span>Banheiro</span></label>
+          <label><input type="radio" name="ambiente" value="Casa inteira"><span>Casa inteira</span></label>
+        </fieldset>
+        <div class="field field--row">
+          <div><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="given-name"></div>
+          <div><label for="f-cidade">Cidade</label><input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Xaxim"></div>
+        </div>
+        <p class="form__legal">A mensagem vai pronta para o nosso WhatsApp. Seus dados não são compartilhados.</p>
+        <button class="btn btn--wide btn--light" type="submit">Pedir orçamento no WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form__msg" role="status" data-form-msg></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ============ RODAPÉ em forma de carimbo ============ -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#emblem"/></svg>
+      <div>
+        <p>ArquiDecor</p>
+        <span>Planejados, Móveis e Decorações</span>
+      </div>
+    </div>
+    <dl class="stamp">
+      <div><dt>Projeto</dt><dd>Sua casa</dd></div>
+      <div><dt>Responsável</dt><dd>ArquiDecor Planejados</dd></div>
+      <div><dt>Local</dt><dd>Xaxim · SC</dd></div>
+      <div><dt>Escala</dt><dd>1 : 1</dd></div>
+      <div><dt>Folha</dt><dd>08 / 08</dd></div>
+      <div><dt>CNPJ</dt><dd>00.000.000/0001-00</dd></div>
+    </dl>
+    <div class="footer__base">
+      <span>© <span data-year>2026</span> ArquiDecor</span>
+      <span><a href="#">Privacidade</a> · <a href="https://www.instagram.com/arquidecorxxm/" target="_blank" rel="noopener">Instagram</a></span>
+    </div>
+  </footer>
+
+  <div class="mobile-cta" data-mobile-cta>
+    <a href="#contato">Orçamento</a>
+    <a href="#" data-wa="Olá! Vi o site da ArquiDecor e quero conversar sobre um projeto.">WhatsApp <span aria-hidden="true">↗</span></a>
+  </div>
+  <!-- Concierge (desktop): atendente com nome e status de horário, sempre a um clique -->
+  <a class="concierge is-hidden" href="#" data-concierge data-wa="Olá, Ana Paula! Vi o site da ArquiDecor e quero conversar sobre um projeto.">
+    <span class="person__avatar" aria-hidden="true">AP</span>
+    <span class="concierge__txt"><b>Fale com a Ana Paula</b><small data-status-short>Designer · resposta em até 1 h</small></span>
+    <span class="concierge__go" aria-hidden="true">↗</span>
+  </a>
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
